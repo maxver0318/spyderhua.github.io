@@ -9,7 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -98,14 +98,29 @@
         .in .drop { opacity: 1; transform: none; }
         .in .drop.d2 { transition-delay: 0.35s; } .in .drop.d3 { transition-delay: 0.7s; }
 
+        .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+        .gold-text { background: linear-gradient(100deg, #b7791f, #e9b872 45%, #c08a3e 70%, #f3d39a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+        /* 喜帖：時程圖示依序彈出、洋樓浮現 */
+        .ink { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1); }
+        .in .ink { stroke-dashoffset: 0; }
+        #mansionView { opacity: 0; transform: translateY(24px) scale(0.94); transition: opacity 0.9s ease 0.2s, transform 0.9s cubic-bezier(.2,1.2,.4,1) 0.2s; }
+        .in #mansionView { opacity: 1; transform: none; }
+
+        /* 停車 */
+        .feat-yes { background: #dcfce7; color: #15803d; }
+        .feat-no { background: #f5f5f4; color: #a8a29e; text-decoration: line-through; }
+        .dark .feat-yes { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+        .dark .feat-no { background: #292524; color: #78716c; }
+
         /* 光線切換 */
         #lightScene .sky { transition: fill 0.8s ease; }
         #lightScene .sun, #lightScene .moon, #lightScene .star { transition: transform 0.8s cubic-bezier(.65,0,.35,1), opacity 0.6s ease; transform-box: fill-box; transform-origin: center; }
         #lightScene[data-light="dark"] .sun { transform: translateY(60px); opacity: 0; }
         #lightScene[data-light="bright"] .moon { transform: translateY(60px); opacity: 0; }
         #lightScene[data-light="bright"] .star { opacity: 0; }
-        #lightScene .win { transition: fill 0.8s ease; }
-        #lightScene[data-light="dark"] .win { fill: #fbbf24; }
+        #lightScene use { --win: #4b6584; }
+        #lightScene[data-light="dark"] use { --win: #fbbf24; }
         .device { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,1.4,.4,1), box-shadow 0.5s ease; }
         .device.dim { opacity: 0.45; transform: scale(0.97); }
         .device.pick { box-shadow: 0 0 0 3px #fb7185, 0 10px 30px rgba(251, 113, 133, 0.25); transform: translateY(-4px); }
@@ -139,6 +154,48 @@
     </style>
 </head>
 <body class="text-stone-800 dark:text-stone-100 antialiased transition-colors">
+
+    <!-- Q 版一德洋樓：喜帖區和光線切換共用（窗戶顏色由 --win 控制） -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <defs>
+            <g id="mansion">
+                <ellipse cx="100" cy="142" rx="92" ry="6" fill="#000" opacity=".08"/>
+                <!-- 主樓 -->
+                <rect x="28" y="52" width="94" height="86" fill="#f4c2ad" stroke="#c9826b" stroke-width="1.5"/>
+                <path d="M20 54 L75 22 L130 54 Z" fill="#a3523c"/>
+                <path d="M24 54 H126" stroke="#7c3a2a" stroke-width="3"/>
+                <path d="M69 44 v-6 a6 6 0 0 1 12 0 v6 Z" style="fill: var(--win, #4b6584)"/>
+                <path d="M36 82 V68 a7 7 0 0 1 14 0 V82 Z" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.5"/>
+                <path d="M34 84 h18" stroke="#c9826b" stroke-width="3"/>
+                <rect x="60" y="64" width="10" height="16" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <rect x="78" y="64" width="10" height="16" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <rect x="38" y="100" width="10" height="22" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <rect x="94" y="100" width="10" height="22" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <path d="M62 92 H88 V96 H62 Z" fill="#7c3a2a"/>
+                <rect x="64" y="98" width="22" height="40" fill="#3f3f46"/>
+                <path d="M66 100 h18 v8 h-18 Z" style="fill: var(--win, #4b6584)" opacity=".8"/>
+                <path d="M70 86 l5 -6 l5 6 Z" fill="#c9826b"/>
+                <!-- 圓塔與陽台 -->
+                <rect x="120" y="58" width="54" height="80" fill="#f8d2c1" stroke="#c9826b" stroke-width="1.5"/>
+                <ellipse cx="147" cy="56" rx="31" ry="7" fill="#a3523c"/>
+                <ellipse cx="147" cy="60" rx="28" ry="4" fill="#7c3a2a" opacity=".5"/>
+                <g fill="#fbe3d8" stroke="#c9826b" stroke-width="1"><rect x="124" y="62" width="5" height="26"/><rect x="144.5" y="62" width="5" height="26"/><rect x="165" y="62" width="5" height="26"/></g>
+                <path d="M133 88 V72 a7 7 0 0 1 14 0 V88" style="fill: var(--win, #4b6584)" opacity=".85"/>
+                <path d="M118 88 H176" stroke="#7c3a2a" stroke-width="3"/>
+                <path d="M120 96 H174 M124 88 V96 M132 88 V96 M140 88 V96 M148 88 V96 M156 88 V96 M164 88 V96 M172 88 V96" stroke="#52525b" stroke-width="1.3"/>
+                <rect x="128" y="104" width="9" height="20" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <rect x="156" y="104" width="9" height="20" style="fill: var(--win, #4b6584)" stroke="#7c3a2a" stroke-width="1.2"/>
+                <!-- 門柱、矮牆、樹叢 -->
+                <path d="M10 126 H182" stroke="#d6d3d1" stroke-width="1.5"/>
+                <g fill="#e7e5e4" stroke="#a8a29e" stroke-width="1"><rect x="10" y="124" width="44" height="14"/><rect x="106" y="124" width="20" height="14"/></g>
+                <g fill="#b45309" opacity=".85"><rect x="50" y="110" width="9" height="28" rx="1"/><rect x="92" y="110" width="9" height="28" rx="1"/></g>
+                <g fill="#7c2d12"><rect x="48" y="107" width="13" height="4" rx="1"/><rect x="90" y="107" width="13" height="4" rx="1"/></g>
+                <g fill="#65a30d"><circle cx="170" cy="122" r="14"/><circle cx="184" cy="128" r="10"/><circle cx="156" cy="130" r="9"/></g>
+                <g fill="#84cc16" opacity=".7"><circle cx="166" cy="116" r="6"/><circle cx="180" cy="122" r="5"/></g>
+                <g fill="#4d7c0f"><circle cx="20" cy="128" r="9"/><circle cx="32" cy="132" r="7"/></g>
+            </g>
+        </defs>
+    </svg>
 
     <!-- Header -->
     <nav class="sticky top-0 z-50 bg-[#fff7f2]/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-rose-100 dark:border-stone-800">
@@ -178,6 +235,8 @@
                 <span class="line-mask"><span class="line-in">蔡侑霖 <span class="text-rose-400">&amp;</span></span></span>
                 <span class="line-mask"><span class="line-in">詹瑜維</span></span>
             </h1>
+            <p class="fade-up d1 mt-1 font-script gold-text text-4xl md:text-5xl">Andy &amp; Jenny</p>
+            <p class="fade-up d1 mt-2 text-[11px] md:text-xs font-bold tracking-[0.25em] text-rose-900/70 dark:text-rose-200/70">2027 · JANUARY 1 · FRIDAY · YIDE MANSION</p>
             <p class="fade-up d1 mt-3 text-stone-600 dark:text-stone-300">當天流程小抄：什麼時候、在哪裡、做什麼。</p>
 
             <!-- Q版新人 -->
@@ -218,14 +277,15 @@
             <div class="fade-up d2 mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
                 <div class="card p-4">
                     <p class="text-xs font-bold text-rose-400">📅 日期時間</p>
-                    <p class="mt-1 font-bold">2027/1/1（五）18:00</p>
-                    <p class="text-xs text-stone-500 dark:text-stone-400">工作人員 16:00 集合</p>
+                    <p class="mt-1 font-bold">2027/1/1（五）17:30 開席</p>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">16:30 迎賓 · 17:00 入席 · 工作人員 16:00 集合</p>
                 </div>
                 <div class="card p-4 sm:col-span-2">
                     <p class="text-xs font-bold text-rose-400">📍 地點</p>
-                    <p class="mt-1 font-bold">一德洋樓（林懋陽故居）</p>
+                    <p class="mt-1 font-bold">一德洋樓 <span class="text-xs font-semibold text-stone-400">Yide Mansion</span></p>
+                    <p class="text-xs text-stone-500 dark:text-stone-400">臺中市歷史建築 · 林懋陽故居</p>
                     <p class="text-xs text-stone-500 dark:text-stone-400">406 臺中市北屯區北屯里文昌東十一街 14 巷 1 號</p>
-                    <a class="mt-2 inline-block text-xs font-bold text-rose-500 hover:underline" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E5%BE%B7%E6%B4%8B%E6%A8%93+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8C%97%E5%B1%AF%E5%8D%80%E6%96%87%E6%98%8C%E6%9D%B1%E5%8D%81%E4%B8%80%E8%A1%9714%E5%B7%B71%E8%99%9F" target="_blank" rel="noopener noreferrer">用 Google 地圖導航 →</a>
+                    <a class="mt-2 inline-block text-xs font-bold text-rose-500 hover:underline" href="https://maps.app.goo.gl/tWqhkBYXH6W5HcP68" target="_blank" rel="noopener noreferrer">用 Google 地圖導航 →</a>
                 </div>
             </div>
             <p id="countdown" class="fade-up d3 mt-4 text-sm font-semibold text-rose-500 dark:text-rose-300"></p>
@@ -268,7 +328,68 @@
                 </div>
                 <div class="card p-5 flex gap-4 items-start">
                     <span class="text-3xl">⏰</span>
-                    <div><p class="font-bold">工作人員 16:00 集合</p><p class="text-sm text-stone-600 dark:text-stone-300">先布置，16:30 Candy Bar 時吃點東西。</p></div>
+                    <div><p class="font-bold">工作人員 16:00 集合</p><p class="text-sm text-stone-600 dark:text-stone-300">先布置，16:30 開始迎賓。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Invitation -->
+        <section id="invite" data-jump="💐 喜帖資訊" class="py-14">
+            <div class="reveal">
+                <p class="text-xs font-bold tracking-widest text-rose-400">02</p>
+                <h2 class="text-2xl md:text-3xl font-bold mb-1">喜帖上的資訊</h2>
+                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">賓客手上拿到的就是這些，被問到時可以直接回答。</p>
+            </div>
+            <div class="reveal card overflow-hidden">
+                <div class="px-6 pt-8 pb-6 text-center bg-gradient-to-b from-rose-50 to-transparent dark:from-rose-950/30">
+                    <p class="text-xs tracking-[0.3em] font-bold text-rose-900/70 dark:text-rose-200/70">2027 · JANUARY 1 · FRIDAY</p>
+                    <p class="mt-1 text-sm tracking-[0.3em] font-bold text-rose-900/70 dark:text-rose-200/70">YIDE MANSION</p>
+                    <p class="mt-3 text-sm text-stone-500 dark:text-stone-400">Kindly join us for the wedding of</p>
+                    <p class="font-script gold-text text-5xl md:text-6xl leading-tight mt-1">Andy &amp; Jenny</p>
+                    <div class="mt-3 flex justify-center gap-10 text-sm">
+                        <div><p class="text-xs text-stone-400">Groom 新郎</p><p class="font-bold text-lg tracking-widest">蔡侑霖</p></div>
+                        <div><p class="text-xs text-stone-400">Bride 新娘</p><p class="font-bold text-lg tracking-widest">詹瑜維</p></div>
+                    </div>
+                </div>
+
+                <div class="px-6 py-6 border-t border-rose-100 dark:border-stone-700">
+                    <p class="text-center text-xs font-bold tracking-widest text-stone-400 mb-4">TIMELINE · 婚禮時程</p>
+                    <div class="reveal stagger grid grid-cols-3 gap-2 text-center max-w-lg mx-auto">
+                        <div>
+                            <svg class="w-14 h-14 mx-auto" viewBox="0 0 60 60" fill="none" stroke="#b7791f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="30" cy="46" rx="22" ry="5"/><path d="M14 44 V32 L44 24 V40"/><path d="M14 32 L44 24 M14 38 L44 31"/><circle cx="40" cy="21" r="2.5" fill="#fb7185" stroke="none"/>
+                            </svg>
+                            <p class="mt-1 font-bold tabular-nums text-lg">16:30</p>
+                            <p class="text-sm font-bold">迎賓</p>
+                            <p class="text-xs text-stone-500 dark:text-stone-400">Candy bar</p>
+                        </div>
+                        <div>
+                            <svg class="w-14 h-14 mx-auto" viewBox="0 0 60 60" fill="none" stroke="#b7791f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 54 V24 Q30 2 48 24 V54"/><path d="M12 24 Q30 14 48 24"/><circle cx="20" cy="15" r="2.5" fill="#fb7185" stroke="none"/><circle cx="30" cy="11" r="2.5" fill="#fda4af" stroke="none"/><circle cx="40" cy="15" r="2.5" fill="#fb7185" stroke="none"/>
+                            </svg>
+                            <p class="mt-1 font-bold tabular-nums text-lg">17:00</p>
+                            <p class="text-sm font-bold">恭候入席</p>
+                        </div>
+                        <div>
+                            <svg class="w-14 h-14 mx-auto" viewBox="0 0 60 60" fill="none" stroke="#b7791f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 10 h10 l-1 16 a4 4 0 0 1 -8 0 Z"/><path d="M23 30 V48 M18 48 h10"/><path d="M34 10 h10 l-1 16 a4 4 0 0 1 -8 0 Z"/><path d="M39 30 V48 M34 48 h10"/><path d="M50 8 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 Z" fill="#e9b872" stroke="none"/>
+                            </svg>
+                            <p class="mt-1 font-bold tabular-nums text-lg">17:30</p>
+                            <p class="text-sm font-bold">準時開席</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-6 py-6 border-t border-rose-100 dark:border-stone-700 grid md:grid-cols-2 gap-6 items-center">
+                    <svg id="mansionView" class="w-full max-w-[360px] mx-auto" viewBox="0 0 200 150" role="img" aria-label="Q版一德洋樓"><use href="#mansion"/></svg>
+                    <div>
+                        <p class="text-xs font-bold tracking-widest text-stone-400">VENUE · 場地</p>
+                        <p class="mt-1 text-2xl font-bold tracking-widest">一德洋樓</p>
+                        <p class="text-xs text-rose-700 dark:text-rose-300">臺中市歷史建築 · 林懋陽故居</p>
+                        <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">台中市北屯區文昌東十一街 14 巷 1 號</p>
+                        <p class="mt-3 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">建於 1920 年代，原為日治時期神岡地方仕紳林懋陽的宅邸。這座百年歷史建築，完美融合閩南三合院、日式木造建築與歐式洋樓特色。</p>
+                        <a class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-full px-4 py-2" href="https://maps.app.goo.gl/tWqhkBYXH6W5HcP68" target="_blank" rel="noopener noreferrer">📍 Google 地圖導航</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -276,7 +397,7 @@
         <!-- Timeline -->
         <section id="timeline" data-jump="⏰ 時間軸" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">02</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">03</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">當天時間軸</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-6"><span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 mr-1"></span>橘點是工作人員要做事的時間；<span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400 mx-1"></span>粉點是婚禮本身的流程。</p>
             </div>
@@ -298,25 +419,26 @@
                             <li>先把喜餅一份一份裝進袋子。</li>
                             <li>喜餅和婚禮小物都擺在賓客桌上，照座位放在每一桌、每個位子（13 桌都要放到）。</li>
                             <li>順手確認簽到禮桌區的東西都到了（看<a href="#checklist" class="text-rose-500 hover:underline">物品清單</a>）。</li>
+                            <li>16:30 開始迎賓，在那之前把籃子、相簿、筆擺好，拍立得／相印機開機待命。</li>
                         </ul>
                     </div>
                     <div class="tl-item is-staff">
                         <span class="tl-dot"></span>
-                        <p class="text-sm font-bold text-amber-600 dark:text-amber-400">16:30 · Candy Bar 開放</p>
-                        <p class="font-bold text-lg">先吃點東西 🍰</p>
-                        <p class="text-sm text-stone-600 dark:text-stone-300">賓客來了就沒空吃了，趁現在填填肚子、上個廁所。拍照組順便<b>試拍幾張</b>，看現場光線決定用哪套設備。</p>
-                    </div>
-                    <div class="tl-item is-staff">
-                        <span class="tl-dot"></span>
-                        <p class="text-sm font-bold text-amber-600 dark:text-amber-400">賓客入場前 · 各就各位</p>
-                        <p class="font-bold text-lg">禮桌組到禮桌、拍照組到拍照區</p>
-                        <p class="text-sm text-stone-600 dark:text-stone-300">籃子、相簿、筆擺好；拍立得／相印機開機待命。確切的就位時間以婚顧會議說的為準。</p>
+                        <p class="text-sm font-bold text-amber-600 dark:text-amber-400">16:30 · 迎賓 · Candy Bar 開放</p>
+                        <p class="font-bold text-lg">賓客開始抵達，各組就位 🍰</p>
+                        <p class="text-sm text-stone-600 dark:text-stone-300">禮桌組開始收卡片、拍照組開始邀請拍照。拍照組在這之前先<b>試拍幾張</b>，看現場光線決定用哪套設備。賓客還不多的時候，工作人員可以輪流去 Candy Bar 吃點東西。</p>
                     </div>
                     <div class="tl-item">
                         <span class="tl-dot"></span>
-                        <p class="text-sm font-bold text-rose-500">18:00</p>
+                        <p class="text-sm font-bold text-rose-500">17:00 · 恭候入席</p>
+                        <p class="font-bold text-lg">請賓客照信封入座 🪑</p>
+                        <p class="text-sm text-stone-600 dark:text-stone-300">還在拍照、找信封的賓客，提醒他們可以準備入座了。還沒拍到的賓客，可以等用餐空檔再邀請。</p>
+                    </div>
+                    <div class="tl-item">
+                        <span class="tl-dot"></span>
+                        <p class="text-sm font-bold text-rose-500">17:30 · 準時開席</p>
                         <p class="font-bold text-lg">晚宴開始 🥂</p>
-                        <p class="text-sm text-stone-600 dark:text-stone-300">賓客大致入座後，大家也可以入席。還沒拍到的賓客，可以等用餐空檔再邀請。</p>
+                        <p class="text-sm text-stone-600 dark:text-stone-300">賓客大致入座後，大家也可以入席。</p>
                     </div>
                 </div>
             </div>
@@ -325,7 +447,7 @@
         <!-- Guest flow (scrollytelling) -->
         <section id="flow" data-jump="🚶 賓客動線" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">03</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">04</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">跟著賓客走一遍</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400">往下滑，小人會從入口一路走到座位。Q 版示意，不是實際比例，實際位置以現場和婚顧安排為準。</p>
             </div>
@@ -428,10 +550,20 @@
             </div>
         </section>
 
+        <!-- Parking -->
+        <section id="parking" data-jump="🚗 停車" class="py-14">
+            <div class="reveal">
+                <p class="text-xs font-bold tracking-widest text-rose-400">05</p>
+                <h2 class="text-2xl md:text-3xl font-bold mb-1">停車資訊</h2>
+                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">喜帖上列的 5 個停車場。賓客問停車時，直接打開這段給他看，按「導航」就會開 Google 地圖。</p>
+            </div>
+            <div id="parkingGrid" class="reveal stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
         <!-- Team -->
         <section id="team" data-jump="👫 分工" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">04</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">06</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">工作人員與分工</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">簽到禮桌區共 5 位：<b>2 位顧禮桌</b>、<b>3 位負責拍照相簿</b>。誰做哪一組，婚顧會議時再一起分配。</p>
             </div>
@@ -453,7 +585,7 @@
         <!-- Task 1 -->
         <section id="task1" data-jump="💌 任務一" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">05</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">07</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">任務一：收祝福卡片</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">禮桌組 2 人。今天<b class="text-rose-500">不收禮金</b>，只收卡片。</p>
             </div>
@@ -491,7 +623,7 @@
         <!-- Task 2 -->
         <section id="task2" data-jump="📸 任務二" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">06</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">08</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">任務二：拍照 → 貼相簿 → 簽名</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">拍照組 3 人。用哪一套設備，<b>看天氣和現場光線</b>決定，點下面切換看看。</p>
             </div>
@@ -503,10 +635,7 @@
                         <g class="sun"><circle cx="250" cy="34" r="16" fill="#fde047"/><g stroke="#facc15" stroke-width="3" stroke-linecap="round"><path d="M250 8 v6 M250 54 v6 M224 34 h6 M270 34 h6"/></g></g>
                         <g class="moon"><path d="M256 20 a15 15 0 1 0 8 26 a12 12 0 1 1 -8 -26 Z" fill="#fef3c7"/></g>
                         <g class="star" fill="#fef9c3"><circle cx="40" cy="20" r="1.6"/><circle cx="90" cy="30" r="1.2"/><circle cx="150" cy="16" r="1.5"/><circle cx="205" cy="44" r="1.2"/><circle cx="196" cy="14" r="1"/></g>
-                        <rect x="30" y="56" width="140" height="64" fill="#fde7c8" stroke="#d6a76c" stroke-width="2"/>
-                        <path d="M24 58 L100 34 L176 58 Z" fill="#c2410c"/>
-                        <g fill="#fff7ed" stroke="#d6a76c" stroke-width="1.5"><path d="M44 120 V94 a10 10 0 0 1 20 0 V120"/><path d="M78 120 V94 a10 10 0 0 1 20 0 V120"/><path d="M112 120 V94 a10 10 0 0 1 20 0 V120"/><path d="M146 120 V94 a8 8 0 0 1 16 0 V120"/></g>
-                        <g class="win" fill="#e0f2fe"><rect x="46" y="64" width="12" height="12" rx="2"/><rect x="94" y="64" width="12" height="12" rx="2"/><rect x="142" y="64" width="12" height="12" rx="2"/></g>
+                        <use href="#mansion" transform="translate(16 26) scale(0.62)"/>
                         <g transform="translate(222 90)"><path d="M-10 30 Q-10 10 0 10 Q10 10 10 30 Z" fill="#a78bfa"/><circle cy="0" r="10" fill="#fde2cf"/><path d="M-10 -1 Q-10 -11 0 -11 Q10 -11 10 -2 Q5 -6 0 -4 Q-6 -6 -10 -1 Z" fill="#292524"/><rect x="-22" y="8" width="14" height="10" rx="2" fill="#38bdf8"/><circle cx="-15" cy="13" r="2.5" fill="#fff"/></g>
                     </svg>
                     <div class="md:col-span-2">
@@ -516,6 +645,7 @@
                             <button data-light="dark" class="light-btn px-4 py-2 rounded-full transition-colors">🌙 太暗了</button>
                         </div>
                         <p id="lightTip" class="mt-3 text-sm text-stone-600 dark:text-stone-300"></p>
+                        <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">1 月初的臺中大約 17:20 前後日落，17:00 入席之後天色會很快變暗。</p>
                     </div>
                 </div>
             </div>
@@ -557,7 +687,7 @@
                     </div>
                     <ul class="mt-3 text-sm text-stone-600 dark:text-stone-300 list-disc pl-5 space-y-1">
                         <li>手機開閃光燈或夜間模式，拍完傳到相印機印出來。</li>
-                        <li>先在 16:30 試印一張，確認手機和相印機已經連好。</li>
+                        <li>16:30 迎賓前先試印一張，確認手機和相印機已經連好。</li>
                         <li>手機和相印機都要<b>充飽電</b>，備好行動電源。</li>
                     </ul>
                 </div>
@@ -606,7 +736,7 @@
         <!-- Checklist -->
         <section id="checklist" data-jump="🧺 物品清單" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">07</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">09</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">物品清單</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">16:00 到場後一項一項確認，打勾會記在這支手機上。</p>
                 <div class="flex items-center gap-3 mb-5">
@@ -621,12 +751,12 @@
         <!-- Notes -->
         <section id="notes" data-jump="📝 注意事項" class="py-14">
             <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">08</p>
+                <p class="text-xs font-bold tracking-widest text-rose-400">10</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">注意事項</h2>
                 <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">小細節，讓當天更順。</p>
             </div>
             <div class="reveal stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-                <div class="card p-5"><p class="font-bold">🏛️ 這是老房子</p><p class="mt-1 text-stone-600 dark:text-stone-300">一德洋樓是有歷史的洋樓，牆面、木頭和柱子請不要直接貼膠帶或釘東西，要固定東西先問婚顧或場地人員。</p></div>
+                <div class="card p-5"><p class="font-bold">🏛️ 這是老房子</p><p class="mt-1 text-stone-600 dark:text-stone-300">一德洋樓是臺中市歷史建築（林懋陽故居），建於 1920 年代。牆面、木頭和柱子請不要直接貼膠帶或釘東西，要固定東西先問婚顧或場地人員。</p></div>
                 <div class="card p-5"><p class="font-bold">🧥 1 月晚上會冷</p><p class="mt-1 text-stone-600 dark:text-stone-300">臺中冬天晚上溫度偏低，戶外待久了會冷，帶件外套。天黑得早，拍照設備的判斷也要早點做。</p></div>
                 <div class="card p-5"><p class="font-bold">🔋 電量與耗材</p><p class="mt-1 text-stone-600 dark:text-stone-300">手機、相印機、拍立得的電池前一晚充飽；相紙、筆、背膠多帶一份。</p></div>
                 <div class="card p-5"><p class="font-bold">🙂 先照顧賓客</p><p class="mt-1 text-stone-600 dark:text-stone-300">不想拍照的賓客不用勉強；行動不便的長輩可以優先、到座位旁再拍。</p></div>
@@ -645,7 +775,7 @@
 
         // ===== Countdown =====
         (function () {
-            const target = new Date('2027-01-01T18:00:00+08:00');
+            const target = new Date('2027-01-01T17:30:00+08:00');
             const days = Math.ceil((target - new Date()) / 86400000);
             const el = document.getElementById('countdown');
             if (days > 1) el.textContent = `距離婚禮還有 ${days} 天`;
@@ -724,6 +854,40 @@
                 entries.forEach(e => { if (e.isIntersecting) setStep(Number(e.target.dataset.step)); });
             }, { rootMargin: '-55% 0px -35% 0px' });
             document.querySelectorAll('.step').forEach(s => stepObserver.observe(s));
+        })();
+
+        // ===== Parking (from the invitation; links are the invitation's QR codes) =====
+        (function () {
+            const LOTS = [
+                { name: '一德洋樓停車場', price: 80, max: '$250', pay: '現金', spaces: 45, feats: { 親子車位: true, 身障車位: true, 電動車位: false }, url: 'https://maps.app.goo.gl/NydPCwKV1YzgitTDA', star: '就在會場' },
+                { name: '青島停車場', price: 80, max: '$250', pay: '現金', spaces: 16, feats: { 親子車位: false, 身障車位: false, 電動車位: false }, url: 'https://maps.app.goo.gl/Cea3LpyuWp4gcVDM9' },
+                { name: '永發停車場', walk: 6, price: 60, max: '$240', pay: '現金、電子支付、UTAGGO', spaces: 35, feats: { 親子車位: false, 身障車位: false, 電動車位: false }, url: 'https://maps.app.goo.gl/TwBGuyHFWDUuQA938' },
+                { name: '嘟嘟房停車場', sub: '青島文昌站', walk: 8, price: 30, max: '$150', pay: '電子支付、信用卡', spaces: 45, feats: { 親子車位: true, 身障車位: true, 電動車位: false }, url: 'https://maps.app.goo.gl/E3ySTM1B62aSfB1V8', star: '上限最便宜' },
+                { name: 'City Parking 城市車旅停車場', sub: '交通局三光站', walk: 10, price: 20, max: '無上限', pay: '現金、電子支付、UTAGGO', spaces: 63, feats: { 親子車位: true, 身障車位: true, 電動車位: true, 機車車位: true }, url: 'https://maps.app.goo.gl/tVgkaBesBrBwuvwh7', star: '車位最多・有機車位' }
+            ];
+            document.getElementById('parkingGrid').innerHTML = LOTS.map(l => `
+                <div class="card p-5 flex flex-col">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="font-bold">🅿️ ${l.name}</p>
+                            ${l.sub ? `<p class="text-xs text-stone-500 dark:text-stone-400">${l.sub}</p>` : ''}
+                        </div>
+                        ${l.star ? `<span class="shrink-0 text-[11px] font-bold text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 rounded-full px-2 py-0.5">${l.star}</span>` : ''}
+                    </div>
+                    <div class="mt-3 flex items-end gap-3">
+                        <p class="text-2xl font-bold text-amber-600 dark:text-amber-400 tabular-nums">$${l.price}<span class="text-sm font-semibold">/小時</span></p>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 pb-1">最高 ${l.max}</p>
+                    </div>
+                    <dl class="mt-2 text-sm text-stone-600 dark:text-stone-300 space-y-0.5">
+                        ${l.walk ? `<div class="flex gap-2"><dt class="text-stone-400 w-12 shrink-0">步行</dt><dd>約 ${l.walk} 分鐘</dd></div>` : ''}
+                        <div class="flex gap-2"><dt class="text-stone-400 w-12 shrink-0">車位</dt><dd>汽車 ${l.spaces} 格</dd></div>
+                        <div class="flex gap-2"><dt class="text-stone-400 w-12 shrink-0">付款</dt><dd>${l.pay}</dd></div>
+                    </dl>
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                        ${Object.entries(l.feats).map(([k, v]) => `<span class="text-[11px] font-bold rounded-full px-2 py-0.5 ${v ? 'feat-yes' : 'feat-no'}">${v ? '✓' : '✗'} ${k}</span>`).join('')}
+                    </div>
+                    <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-stone-100 dark:border-stone-700 text-sm font-bold text-rose-500 hover:text-rose-600">導航到這裡 →</a>
+                </div>`).join('');
         })();
 
         // ===== Crew chibi avatars =====
