@@ -55,7 +55,7 @@
         .reveal.from-right { transform: translateX(36px); }
         .reveal.from-left.in, .reveal.from-right.in { transform: none; }
         .stagger > * { opacity: 0; transform: translateY(22px) scale(0.96); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,1.3,.4,1); }
-        .stagger.in > * { opacity: 1; transform: none; }
+        .stagger.in > *, .in > .stagger.in-parent > *, .in .stagger.in-parent > * { opacity: 1; transform: none; }
         .stagger.in > *:nth-child(2) { transition-delay: 0.08s; } .stagger.in > *:nth-child(3) { transition-delay: 0.16s; }
         .stagger.in > *:nth-child(4) { transition-delay: 0.24s; } .stagger.in > *:nth-child(5) { transition-delay: 0.32s; }
         .stagger.in > *:nth-child(6) { transition-delay: 0.40s; }
@@ -113,19 +113,12 @@
         .dark .feat-yes { background: rgba(34, 197, 94, 0.15); color: #86efac; }
         .dark .feat-no { background: #292524; color: #78716c; }
 
-        /* 光線切換 */
-        #lightScene .sky { transition: fill 0.8s ease; }
-        #lightScene .sun, #lightScene .moon, #lightScene .star { transition: transform 0.8s cubic-bezier(.65,0,.35,1), opacity 0.6s ease; transform-box: fill-box; transform-origin: center; }
-        #lightScene[data-light="dark"] .sun { transform: translateY(60px); opacity: 0; }
-        #lightScene[data-light="bright"] .moon { transform: translateY(60px); opacity: 0; }
-        #lightScene[data-light="bright"] .star { opacity: 0; }
-        #lightScene use { --win: #4b6584; }
-        #lightScene[data-light="dark"] use { --win: #fbbf24; }
-        .device { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.2,1.4,.4,1), box-shadow 0.5s ease; }
-        .device.dim { opacity: 0.45; transform: scale(0.97); }
-        .device.pick { box-shadow: 0 0 0 3px #fb7185, 0 10px 30px rgba(251, 113, 133, 0.25); transform: translateY(-4px); }
-        .pick-badge { opacity: 0; transform: scale(0.6); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.2,1.6,.4,1); }
-        .device.pick .pick-badge { opacity: 1; transform: none; }
+        /* 拍照設備：照片從相印機印出來、閃光燈 */
+        .print-out { transform: translateY(-22px); opacity: 0; transition: transform 1.4s cubic-bezier(.3,.9,.3,1) 0.6s, opacity 0.3s ease 0.6s; }
+        .in .print-out { transform: none; opacity: 1; }
+        .flash { opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .in .flash { animation: flash 2.6s ease-out 0.3s infinite; }
+        @keyframes flash { 0%, 100% { opacity: 0; transform: scale(0.4); } 8% { opacity: 1; transform: scale(1.1); } 25% { opacity: 0; transform: scale(1.4); } }
 
         /* 浮動跳點 */
         #jumpRail { opacity: 0; transform: translate(16px, -50%); pointer-events: none; transition: opacity 0.4s ease, transform 0.4s ease; }
@@ -155,7 +148,7 @@
 </head>
 <body class="text-stone-800 dark:text-stone-100 antialiased transition-colors">
 
-    <!-- Q 版一德洋樓：喜帖區和光線切換共用（窗戶顏色由 --win 控制） -->
+    <!-- Q 版一德洋樓：喜帖區和拍照設備插圖共用（窗戶顏色由 --win 控制） -->
     <svg width="0" height="0" class="absolute" aria-hidden="true">
         <defs>
             <g id="mansion">
@@ -308,11 +301,11 @@
             <div class="reveal stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div class="card p-5 flex gap-4 items-start">
                     <span class="text-3xl">🙅</span>
-                    <div><p class="font-bold">禮桌<span class="text-rose-500">不收禮金</span></p><p class="text-sm text-stone-600 dark:text-stone-300">只收給新人的<b>祝福卡片</b>，放進籃子裡。</p></div>
+                    <div><p class="font-bold">簽到桌<span class="text-rose-500">不收禮金</span></p><p class="text-sm text-stone-600 dark:text-stone-300">只收給新人的<b>祝福卡片</b>，放進籃子裡。</p></div>
                 </div>
                 <div class="card p-5 flex gap-4 items-start">
                     <span class="text-3xl">📸</span>
-                    <div><p class="font-bold">拍照、貼相簿、請賓客簽名</p><p class="text-sm text-stone-600 dark:text-stone-300">光線夠用拍立得，太暗改手機＋相印機。</p></div>
+                    <div><p class="font-bold">拍照印出、相簿簽名</p><p class="text-sm text-stone-600 dark:text-stone-300">拍照組用手機拍、相印機印；簽到桌組協助賓客在相簿簽名。</p></div>
                 </div>
                 <div class="card p-5 flex gap-4 items-start">
                     <span class="text-3xl">💌</span>
@@ -418,15 +411,15 @@
                         <ul class="mt-1 text-sm text-stone-600 dark:text-stone-300 list-disc pl-5 space-y-1">
                             <li>先把喜餅一份一份裝進袋子。</li>
                             <li>喜餅和婚禮小物都擺在賓客桌上，照座位放在每一桌、每個位子（13 桌都要放到）。</li>
-                            <li>順手確認簽到禮桌區的東西都到了（看<a href="#checklist" class="text-rose-500 hover:underline">物品清單</a>）。</li>
-                            <li>16:30 開始迎賓，在那之前把籃子、相簿、筆擺好，拍立得／相印機開機待命。</li>
+                            <li>順手確認簽到桌區的東西都到了（看<a href="#checklist" class="text-rose-500 hover:underline">物品清單</a>）。</li>
+                            <li>16:30 開始迎賓，在那之前把籃子、相簿、筆擺好，手機連好相印機待命。</li>
                         </ul>
                     </div>
                     <div class="tl-item is-staff">
                         <span class="tl-dot"></span>
                         <p class="text-sm font-bold text-amber-600 dark:text-amber-400">16:30 · 迎賓 · Candy Bar 開放</p>
                         <p class="font-bold text-lg">賓客開始抵達，各組就位 🍰</p>
-                        <p class="text-sm text-stone-600 dark:text-stone-300">禮桌組開始收卡片、拍照組開始邀請拍照。拍照組在這之前先<b>試拍幾張</b>，看現場光線決定用哪套設備。賓客還不多的時候，工作人員可以輪流去 Candy Bar 吃點東西。</p>
+                        <p class="text-sm text-stone-600 dark:text-stone-300">簽到桌組開始收卡片、協助相簿簽名，拍照組開始邀請拍照。拍照組在這之前先用手機<b>試拍、試印幾張</b>。賓客還不多的時候，工作人員可以輪流去 Candy Bar 吃點東西。</p>
                     </div>
                     <div class="tl-item">
                         <span class="tl-dot"></span>
@@ -467,14 +460,14 @@
                             <g class="zone" data-z="1" transform="translate(70 240)">
                                 <rect x="-60" y="-22" width="120" height="44" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
                                 <path d="M-50 -4 h16 l-3 12 h-10 z" fill="#d6a76c"/><path d="M-48 -6 q6 -8 12 0" stroke="#92400e" fill="none" stroke-width="1.5"/>
-                                <text x="10" y="-2" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">簽到禮桌</text>
-                                <text x="10" y="12" text-anchor="middle" font-size="9" fill="#78716c">收祝福卡片（2 人）</text>
+                                <text x="10" y="-2" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">簽到桌</text>
+                                <text x="10" y="12" text-anchor="middle" font-size="9" fill="#78716c">卡片＋簽名（2 人）</text>
                             </g>
                             <g class="zone" data-z="2" transform="translate(70 160)">
                                 <rect x="-60" y="-22" width="120" height="44" rx="8" fill="#fff" stroke="#8b5cf6" stroke-width="2"/>
                                 <rect x="-50" y="-8" width="16" height="13" rx="2" fill="#c4b5fd"/><circle cx="-42" cy="-1.5" r="3" fill="#fff"/>
-                                <text x="10" y="-2" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">拍照＋相簿</text>
-                                <text x="10" y="12" text-anchor="middle" font-size="9" fill="#78716c">拍照簽名（3 人）</text>
+                                <text x="10" y="-2" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">拍照區</text>
+                                <text x="10" y="12" text-anchor="middle" font-size="9" fill="#78716c">拍照印出（3 人）</text>
                             </g>
                             <g class="zone" data-z="3" transform="translate(70 80)">
                                 <rect x="-60" y="-22" width="120" height="44" rx="8" fill="#fff" stroke="#fb7185" stroke-width="2"/>
@@ -511,21 +504,21 @@
                         <div class="step-card card p-5">
                             <p class="text-xs font-bold text-stone-400">STEP 1</p>
                             <h3 class="text-xl font-bold mt-1">🚪 賓客進場</h3>
-                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">現場<b>沒有人員帶位</b>，賓客進門後先到簽到禮桌。</p>
+                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">現場<b>沒有人員帶位</b>，賓客進門後先到簽到桌。</p>
                         </div>
                     </article>
                     <article class="step min-h-[60svh] md:min-h-[80vh] flex items-center py-8" data-step="1">
                         <div class="step-card card p-5">
-                            <p class="text-xs font-bold text-amber-500">STEP 2 · 禮桌組</p>
+                            <p class="text-xs font-bold text-amber-500">STEP 2 · 簽到桌組</p>
                             <h3 class="text-xl font-bold mt-1">🧺 簽到、投祝福卡片</h3>
-                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">禮桌<b>不收禮金</b>，賓客把寫給新人的卡片放進籃子。細節見<a href="#task1" class="text-rose-500 hover:underline">任務一</a>。</p>
+                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">簽到桌<b>不收禮金</b>，賓客把寫給新人的卡片放進籃子。<b>相簿也在這裡</b>，拍完照再回來簽名（瑜妹、瑜妹友人協助）。細節見<a href="#task1" class="text-rose-500 hover:underline">任務一</a>。</p>
                         </div>
                     </article>
                     <article class="step min-h-[60svh] md:min-h-[80vh] flex items-center py-8" data-step="2">
                         <div class="step-card card p-5">
                             <p class="text-xs font-bold text-violet-500">STEP 3 · 拍照組</p>
-                            <h3 class="text-xl font-bold mt-1">📸 拍照、貼相簿、簽名</h3>
-                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">邀請賓客拍一張，照片貼進相簿，請他在旁邊簽名留言。細節見<a href="#task2" class="text-rose-500 hover:underline">任務二</a>。</p>
+                            <h3 class="text-xl font-bold mt-1">📸 拍照，回簽到桌簽名</h3>
+                            <p class="mt-2 text-sm text-stone-600 dark:text-stone-300">拍照組（柏翰、佳蒨、邱弟）用手機幫賓客拍一張、相印機印出來；賓客再到簽到桌貼照片、在相簿簽名留言。排隊長的話先去簽名，不用等照片。細節見<a href="#task2" class="text-rose-500 hover:underline">任務二</a>。</p>
                         </div>
                     </article>
                     <article class="step min-h-[60svh] md:min-h-[80vh] flex items-center py-8" data-step="3">
@@ -565,19 +558,20 @@
             <div class="reveal">
                 <p class="text-xs font-bold tracking-widest text-rose-400">06</p>
                 <h2 class="text-2xl md:text-3xl font-bold mb-1">工作人員與分工</h2>
-                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">簽到禮桌區共 5 位：<b>2 位顧禮桌</b>、<b>3 位負責拍照相簿</b>。誰做哪一組，婚顧會議時再一起分配。</p>
+                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">簽到桌區共 5 位：<b>簽到桌組 2 位</b>收卡片、協助相簿簽名，<b>拍照組 3 位</b>負責拍照、印照片。</p>
             </div>
-            <div id="crew" class="reveal stagger grid grid-cols-5 gap-2 sm:gap-4"></div>
-            <div class="mt-5 grid sm:grid-cols-2 gap-4">
+            <div class="grid sm:grid-cols-2 gap-4">
                 <a href="#task1" class="reveal from-left card p-5 block">
-                    <p class="text-xs font-bold text-amber-600 dark:text-amber-400">禮桌組 · 2 人</p>
-                    <p class="mt-1 font-bold text-lg">任務一：收祝福卡片 💌</p>
-                    <p class="text-sm text-stone-600 dark:text-stone-300">顧好卡片籃、招呼賓客、婉拒禮金。</p>
+                    <p class="text-xs font-bold text-amber-600 dark:text-amber-400">簽到桌組 · 2 人</p>
+                    <p class="mt-1 font-bold text-lg">任務一：收卡片＋相簿簽名 💌</p>
+                    <div id="crewSign" class="stagger in-parent mt-4 grid grid-cols-3 gap-2"></div>
+                    <p class="mt-3 text-sm text-stone-600 dark:text-stone-300">顧好卡片籃、協助賓客在相簿簽名、婉拒禮金。</p>
                 </a>
                 <a href="#task2" class="reveal from-right card p-5 block">
                     <p class="text-xs font-bold text-violet-600 dark:text-violet-400">拍照組 · 3 人</p>
-                    <p class="mt-1 font-bold text-lg">任務二：拍照＋相簿簽名 📸</p>
-                    <p class="text-sm text-stone-600 dark:text-stone-300">邀請拍照、印出貼相簿、請賓客簽名留言。</p>
+                    <p class="mt-1 font-bold text-lg">任務二：拍照、印照片 📸</p>
+                    <div id="crewPhoto" class="stagger in-parent mt-4 grid grid-cols-3 gap-2"></div>
+                    <p class="mt-3 text-sm text-stone-600 dark:text-stone-300">用手機拍照、相印機印出，送到簽到桌貼相簿。</p>
                 </a>
             </div>
         </section>
@@ -586,8 +580,8 @@
         <section id="task1" data-jump="💌 任務一" class="py-14">
             <div class="reveal">
                 <p class="text-xs font-bold tracking-widest text-rose-400">07</p>
-                <h2 class="text-2xl md:text-3xl font-bold mb-1">任務一：收祝福卡片</h2>
-                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">禮桌組 2 人。今天<b class="text-rose-500">不收禮金</b>，只收卡片。</p>
+                <h2 class="text-2xl md:text-3xl font-bold mb-1">任務一：收卡片＋相簿簽名</h2>
+                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">簽到桌組 2 人：瑜妹、瑜妹友人。<b>卡片籃和相簿都放在簽到桌</b>。今天<b class="text-rose-500">不收禮金</b>，只收卡片。</p>
             </div>
             <div class="grid md:grid-cols-5 gap-4">
                 <div class="reveal pop card p-5 md:col-span-2 flex items-center justify-center">
@@ -609,7 +603,9 @@
                     <ol class="text-sm text-stone-600 dark:text-stone-300 list-decimal pl-5 space-y-1.5">
                         <li>笑著打招呼：「歡迎～有寫卡片給新人可以放這個籃子喔！」</li>
                         <li>賓客把卡片放進籃子，籃子盡量<b>一直有人顧</b>，兩人不要同時離開。</li>
-                        <li>指引下一步：「旁邊可以拍照留念，拍完再到座位看板找寫你名字的信封喔！」</li>
+                        <li>指引下一步：「旁邊可以拍照留念，照片印出來再回來這裡貼相簿、簽名喔！」</li>
+                        <li>協助賓客在<b>相簿</b>上貼照片、簽名留言，簽完請他們到座位看板找寫自己名字的信封。</li>
+                        <li>拍照區排隊比較長時，賓客會<b>先過來簽名</b>，照片之後由拍照組送來，再貼到那組賓客簽名的頁面。</li>
                         <li>籃子快滿時，把卡片整理成一疊，避免掉出來。</li>
                     </ol>
                     <div class="mt-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-4 text-sm">
@@ -618,100 +614,6 @@
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Task 2 -->
-        <section id="task2" data-jump="📸 任務二" class="py-14">
-            <div class="reveal">
-                <p class="text-xs font-bold tracking-widest text-rose-400">08</p>
-                <h2 class="text-2xl md:text-3xl font-bold mb-1">任務二：拍照 → 貼相簿 → 簽名</h2>
-                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">拍照組 3 人。用哪一套設備，<b>看天氣和現場光線</b>決定，點下面切換看看。</p>
-            </div>
-
-            <div class="reveal card p-4 md:p-5 mb-5">
-                <div class="grid md:grid-cols-5 gap-4 items-center">
-                    <svg id="lightScene" data-light="bright" class="w-full md:col-span-3 rounded-2xl" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天色示意">
-                        <rect class="sky" width="300" height="120" rx="16" fill="#bae6fd"/>
-                        <g class="sun"><circle cx="250" cy="34" r="16" fill="#fde047"/><g stroke="#facc15" stroke-width="3" stroke-linecap="round"><path d="M250 8 v6 M250 54 v6 M224 34 h6 M270 34 h6"/></g></g>
-                        <g class="moon"><path d="M256 20 a15 15 0 1 0 8 26 a12 12 0 1 1 -8 -26 Z" fill="#fef3c7"/></g>
-                        <g class="star" fill="#fef9c3"><circle cx="40" cy="20" r="1.6"/><circle cx="90" cy="30" r="1.2"/><circle cx="150" cy="16" r="1.5"/><circle cx="205" cy="44" r="1.2"/><circle cx="196" cy="14" r="1"/></g>
-                        <use href="#mansion" transform="translate(16 26) scale(0.62)"/>
-                        <g transform="translate(222 90)"><path d="M-10 30 Q-10 10 0 10 Q10 10 10 30 Z" fill="#a78bfa"/><circle cy="0" r="10" fill="#fde2cf"/><path d="M-10 -1 Q-10 -11 0 -11 Q10 -11 10 -2 Q5 -6 0 -4 Q-6 -6 -10 -1 Z" fill="#292524"/><rect x="-22" y="8" width="14" height="10" rx="2" fill="#38bdf8"/><circle cx="-15" cy="13" r="2.5" fill="#fff"/></g>
-                    </svg>
-                    <div class="md:col-span-2">
-                        <p class="text-sm font-bold mb-2">現在的光線？</p>
-                        <div class="inline-flex rounded-full bg-stone-100 dark:bg-stone-800 p-1 text-sm font-bold" role="group">
-                            <button data-light="bright" class="light-btn px-4 py-2 rounded-full transition-colors">☀️ 還很亮</button>
-                            <button data-light="dark" class="light-btn px-4 py-2 rounded-full transition-colors">🌙 太暗了</button>
-                        </div>
-                        <p id="lightTip" class="mt-3 text-sm text-stone-600 dark:text-stone-300"></p>
-                        <p class="mt-2 text-xs text-stone-500 dark:text-stone-400">1 月初的臺中大約 17:20 前後日落，17:00 入席之後天色會很快變暗。</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="device card p-5 relative" data-for="bright">
-                    <span class="pick-badge absolute -top-3 right-4 text-xs font-bold text-white bg-rose-500 rounded-full px-3 py-1">用這套 ✓</span>
-                    <div class="flex items-center gap-4">
-                        <svg class="w-20 h-20 shrink-0" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Q版拍立得">
-                            <rect x="8" y="16" width="64" height="52" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
-                            <rect x="8" y="52" width="64" height="16" rx="6" fill="#7dd3fc"/>
-                            <circle cx="40" cy="40" r="15" fill="#fff" stroke="#0284c7" stroke-width="2.5"/><circle cx="40" cy="40" r="8" fill="#0c4a6e"/><circle cx="37" cy="37" r="2.5" fill="#fff"/>
-                            <rect x="54" y="22" width="12" height="8" rx="2" fill="#fff"/><circle cx="16" cy="24" r="3" fill="#f43f5e"/>
-                        </svg>
-                        <div>
-                            <p class="text-xs font-bold text-sky-600 dark:text-sky-400">☀️ 光線夠亮</p>
-                            <p class="font-bold">用拍立得</p>
-                        </div>
-                    </div>
-                    <ul class="mt-3 text-sm text-stone-600 dark:text-stone-300 list-disc pl-5 space-y-1">
-                        <li>拍完相片會自己吐出來，<b>不要甩</b>，正面朝下放著等顯影。</li>
-                        <li>顯影需要幾分鐘，可以先請賓客在相簿上簽名，照片好了再貼上。</li>
-                        <li>相紙張數有限，<b>一組人拍一張</b>就好，不要每人都拍。</li>
-                    </ul>
-                </div>
-                <div class="device card p-5 relative" data-for="dark">
-                    <span class="pick-badge absolute -top-3 right-4 text-xs font-bold text-white bg-rose-500 rounded-full px-3 py-1">用這套 ✓</span>
-                    <div class="flex items-center gap-4">
-                        <svg class="w-20 h-20 shrink-0" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Q版手機和相印機">
-                            <rect x="6" y="14" width="26" height="46" rx="6" fill="#334155"/><rect x="9" y="19" width="20" height="34" rx="2" fill="#c4b5fd"/><circle cx="19" cy="56" r="1.8" fill="#94a3b8"/>
-                            <path d="M34 38 q6 -6 12 0" stroke="#a78bfa" stroke-width="2" fill="none" stroke-dasharray="2 3"/>
-                            <rect x="40" y="34" width="34" height="26" rx="6" fill="#f5d0fe" stroke="#a21caf" stroke-width="2"/>
-                            <rect x="46" y="56" width="22" height="18" rx="1" fill="#fff" stroke="#d946ef" stroke-width="1.5"/><rect x="49" y="59" width="16" height="10" fill="#fbcfe8"/>
-                        </svg>
-                        <div>
-                            <p class="text-xs font-bold text-violet-600 dark:text-violet-400">🌙 太暗、拍立得拍不清楚</p>
-                            <p class="font-bold">改用手機＋相印機</p>
-                        </div>
-                    </div>
-                    <ul class="mt-3 text-sm text-stone-600 dark:text-stone-300 list-disc pl-5 space-y-1">
-                        <li>手機開閃光燈或夜間模式，拍完傳到相印機印出來。</li>
-                        <li>16:30 迎賓前先試印一張，確認手機和相印機已經連好。</li>
-                        <li>手機和相印機都要<b>充飽電</b>，備好行動電源。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="card p-5 mt-4">
-                <h3 class="reveal font-bold mb-4">三個人的建議分工（可以自己調整）</h3>
-                <div class="reveal stagger grid grid-cols-1 sm:grid-cols-4 gap-3 text-center text-sm">
-                    <div class="rounded-2xl bg-violet-50 dark:bg-violet-950/40 p-3">
-                        <div class="text-3xl">🙋</div><p class="font-bold mt-1">1. 邀請</p><p class="text-xs text-stone-600 dark:text-stone-300">「要不要拍一張照片留給新人？」</p>
-                    </div>
-                    <div class="rounded-2xl bg-sky-50 dark:bg-sky-950/40 p-3">
-                        <div class="text-3xl">📷</div><p class="font-bold mt-1">2. 拍照／印出</p><p class="text-xs text-stone-600 dark:text-stone-300">掌鏡的人負責拍和印</p>
-                    </div>
-                    <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3">
-                        <div class="text-3xl">📒</div><p class="font-bold mt-1">3. 貼相簿</p><p class="text-xs text-stone-600 dark:text-stone-300">照片貼好，一頁一組賓客</p>
-                    </div>
-                    <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-3">
-                        <div class="text-3xl">✍️</div><p class="font-bold mt-1">4. 簽名留言</p><p class="text-xs text-stone-600 dark:text-stone-300">遞筆請賓客在照片旁簽名</p>
-                    </div>
-                </div>
-                <p class="mt-4 text-xs text-stone-500 dark:text-stone-400">建議：1 人邀請＋遞筆，1 人拍照印照片，1 人貼相簿、顧簽名。人多的時候，可以請賓客先簽名、照片印好再補貼。</p>
-            </div>
-
             <div class="reveal card p-5 mt-4 grid sm:grid-cols-5 gap-4 items-center">
                 <svg class="w-full max-w-[240px] mx-auto sm:col-span-2" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Q版相簿頁面">
                     <path d="M110 20 Q60 6 12 16 V128 Q60 118 110 132 Q160 118 208 128 V16 Q160 6 110 20 Z" fill="#fff" stroke="#d6d3d1" stroke-width="2"/>
@@ -725,10 +627,83 @@
                 </svg>
                 <div class="sm:col-span-3 text-sm text-stone-600 dark:text-stone-300 space-y-1.5">
                     <h3 class="font-bold text-stone-800 dark:text-stone-100">相簿小提醒</h3>
-                    <p>· 照片旁邊留空間給賓客簽名，<b>一頁一組</b>比較整齊。</p>
+                    <p>· <b>一頁一組</b>賓客，照片和簽名放同一頁比較整齊。</p>
+                    <p>· 照片還沒印好就先簽名的賓客，請他簽在頁面一側，<b>留好貼照片的位置</b>。</p>
                     <p>· 準備幾支不同顏色的簽字筆，用完蓋好筆蓋，避免沾到相簿。</p>
                     <p>· 照片貼之前先確認背膠或相角貼，貼歪了很難撕。</p>
-                    <p>· 共 13 桌賓客，相紙請依人數<b>多備一些</b>。</p>
+                </div>
+        </section>
+
+        <!-- Task 2 -->
+        <section id="task2" data-jump="📸 任務二" class="py-14">
+            <div class="reveal">
+                <p class="text-xs font-bold tracking-widest text-rose-400">08</p>
+                <h2 class="text-2xl md:text-3xl font-bold mb-1">任務二：拍照 → 印出 → 送到簽到桌</h2>
+                <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">拍照組 3 人：柏翰、佳蒨、邱弟。統一<b>用手機拍、相印機印</b>，不用拍立得。</p>
+            </div>
+
+            <div class="reveal card p-4 md:p-5">
+                <div class="grid md:grid-cols-5 gap-5 items-center">
+                    <svg class="w-full md:col-span-3 rounded-2xl" viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Q版用手機拍照、相印機印照片">
+                        <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#be185d" stop-opacity=".55"/></linearGradient></defs>
+                        <rect width="300" height="130" rx="16" fill="url(#dusk)"/>
+                        <path d="M262 16 a12 12 0 1 0 7 22 a10 10 0 1 1 -7 -22 Z" fill="#fef3c7"/>
+                        <g fill="#fef9c3"><circle cx="30" cy="16" r="1.5"/><circle cx="84" cy="10" r="1.2"/><circle cx="150" cy="18" r="1.4"/><circle cx="214" cy="12" r="1.2"/><circle cx="236" cy="40" r="1"/></g>
+                        <use href="#mansion" transform="translate(6 34) scale(0.6)" style="--win: #fbbf24"/>
+                        <!-- 拍照的人＋手機 -->
+                        <g transform="translate(176 92)">
+                            <path d="M-11 36 Q-11 12 0 12 Q11 12 11 36 Z" fill="#a78bfa"/>
+                            <circle cy="0" r="11" fill="#fde2cf"/>
+                            <path d="M-11 -1 Q-11 -12 0 -12 Q11 -12 11 -2 Q5 -7 0 -5 Q-6 -7 -11 -1 Z" fill="#292524"/>
+                            <rect x="-26" y="2" width="11" height="18" rx="2.5" fill="#334155"/><rect x="-24.5" y="4" width="8" height="13" rx="1" fill="#c4b5fd"/>
+                            <circle class="flash" cx="-20" cy="5" r="9" fill="#fef9c3"/>
+                        </g>
+                        <!-- 相印機 -->
+                        <g transform="translate(226 82)">
+                            <rect x="0" y="0" width="52" height="30" rx="7" fill="#f5d0fe" stroke="#a21caf" stroke-width="2"/>
+                            <rect x="8" y="26" width="36" height="5" rx="2" fill="#a21caf" opacity=".5"/>
+                            <circle cx="44" cy="9" r="2.5" fill="#22c55e"/>
+                            <g class="print-out"><rect x="10" y="30" width="32" height="26" rx="1" fill="#fff" stroke="#e9d5ff"/><rect x="13" y="33" width="26" height="15" fill="#fbcfe8"/><circle cx="21" cy="40" r="3" fill="#fde2cf"/><circle cx="31" cy="40" r="3" fill="#fde2cf"/></g>
+                        </g>
+                        <path d="M196 98 q14 -16 28 -6" stroke="#f0abfc" stroke-width="2" fill="none" stroke-dasharray="2 4" stroke-linecap="round"/>
+                    </svg>
+                    <div class="md:col-span-2">
+                        <p class="text-xs font-bold text-violet-600 dark:text-violet-400">統一使用</p>
+                        <p class="font-bold text-xl">📱 手機 ＋ 🖨️ 相印機</p>
+                        <ul class="mt-3 text-sm text-stone-600 dark:text-stone-300 list-disc pl-5 space-y-1">
+                            <li>用手機拍，拍完傳到相印機印出來。</li>
+                            <li>天色暗了就開閃光燈或夜間模式（1 月初的臺中大約 17:20 前後日落）。</li>
+                            <li>16:30 迎賓前先試拍、試印一張，確認手機和相印機已經連好。</li>
+                            <li>手機和相印機都要<b>充飽電</b>，備好行動電源。</li>
+                            <li>相紙張數有限，<b>一組賓客印一張</b>就好。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5 mt-4">
+                <h3 class="reveal font-bold mb-4">三個人的建議分工（可以自己調整）</h3>
+                <div class="reveal stagger grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-sm">
+                    <div class="rounded-2xl bg-violet-50 dark:bg-violet-950/40 p-3">
+                        <div class="text-3xl">🙋</div><p class="font-bold mt-1">1. 邀請、顧排隊</p><p class="text-xs text-stone-600 dark:text-stone-300">「要不要拍一張照片留給新人？」</p>
+                    </div>
+                    <div class="rounded-2xl bg-sky-50 dark:bg-sky-950/40 p-3">
+                        <div class="text-3xl">📱</div><p class="font-bold mt-1">2. 拍照</p><p class="text-xs text-stone-600 dark:text-stone-300">用手機拍，傳到相印機</p>
+                    </div>
+                    <div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 p-3">
+                        <div class="text-3xl">🖨️</div><p class="font-bold mt-1">3. 印出、送到簽到桌</p><p class="text-xs text-stone-600 dark:text-stone-300">交給簽到桌組貼進相簿</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-xs text-stone-500 dark:text-stone-400">建議：1 人邀請、顧排隊，1 人拍照，1 人印照片、送到簽到桌。相簿和簽名由簽到桌組（瑜妹、瑜妹友人）協助。</p>
+            </div>
+
+            <div class="reveal card p-5 mt-4 border-2 !border-amber-300 dark:!border-amber-700">
+                <div class="flex gap-4 items-start">
+                    <span class="text-4xl">🚦</span>
+                    <div>
+                        <p class="font-bold text-lg">排隊有點長？先去簽名，不用等照片</p>
+                        <p class="mt-1 text-sm text-stone-600 dark:text-stone-300">賓客在等照片從相印機出來時，如果排隊有點長，請他們<b>先到簽到桌在相簿上簽名</b>，不一定要等照片印好，避免大塞車。照片印好後再送到簽到桌，跟簽到桌組說是哪一組賓客，貼到他們簽名的那一頁。</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -757,8 +732,8 @@
             </div>
             <div class="reveal stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                 <div class="card p-5"><p class="font-bold">🏛️ 這是老房子</p><p class="mt-1 text-stone-600 dark:text-stone-300">一德洋樓是臺中市歷史建築（林懋陽故居），建於 1920 年代。牆面、木頭和柱子請不要直接貼膠帶或釘東西，要固定東西先問婚顧或場地人員。</p></div>
-                <div class="card p-5"><p class="font-bold">🧥 1 月晚上會冷</p><p class="mt-1 text-stone-600 dark:text-stone-300">臺中冬天晚上溫度偏低，戶外待久了會冷，帶件外套。天黑得早，拍照設備的判斷也要早點做。</p></div>
-                <div class="card p-5"><p class="font-bold">🔋 電量與耗材</p><p class="mt-1 text-stone-600 dark:text-stone-300">手機、相印機、拍立得的電池前一晚充飽；相紙、筆、背膠多帶一份。</p></div>
+                <div class="card p-5"><p class="font-bold">🧥 1 月晚上會冷</p><p class="mt-1 text-stone-600 dark:text-stone-300">臺中冬天晚上溫度偏低，戶外待久了會冷，帶件外套。天黑得早，拍照記得開閃光燈或夜間模式。</p></div>
+                <div class="card p-5"><p class="font-bold">🔋 電量與耗材</p><p class="mt-1 text-stone-600 dark:text-stone-300">手機、相印機前一晚充飽電；相紙、筆、背膠多帶一份。</p></div>
                 <div class="card p-5"><p class="font-bold">🙂 先照顧賓客</p><p class="mt-1 text-stone-600 dark:text-stone-300">不想拍照的賓客不用勉強；行動不便的長輩可以優先、到座位旁再拍。</p></div>
                 <div class="card p-5"><p class="font-bold">🧾 結束後</p><p class="mt-1 text-stone-600 dark:text-stone-300">卡片籃、相簿和剩下的相紙收好一起交給新人，不要放著就離開。</p></div>
                 <div class="card p-5"><p class="font-bold">❓ 有問題問誰</p><p class="mt-1 text-stone-600 dark:text-stone-300">流程上的事先問婚顧；跟賓客、座位、禮金有關的事找新人或家人。</p></div>
@@ -839,7 +814,7 @@
 
             const stage = document.getElementById('stage');
             const token = document.getElementById('guestToken');
-            // 小人每一步站的位置：入口、簽到禮桌、拍照區、座位看板、第 7 桌旁（示意）
+            // 小人每一步站的位置：入口、簽到桌、拍照區、座位看板、第 7 桌旁（示意）
             const STOPS = [[118, 300], [148, 244], [148, 164], [148, 84], [pos[6][0], pos[6][1] + 30]];
             const dots = document.getElementById('stepDots');
             dots.innerHTML = STOPS.map(() => '<span></span>').join('');
@@ -893,14 +868,14 @@
         // ===== Crew chibi avatars =====
         (function () {
             const crew = [
-                { name: '柏翰', hair: '#292524', top: '#60a5fa', long: false },
-                { name: '佳蒨', hair: '#57534e', top: '#f472b6', long: true },
-                { name: '邱弟', hair: '#1c1917', top: '#34d399', long: false },
-                { name: '瑜妹', hair: '#44403c', top: '#a78bfa', long: true },
-                { name: '瑜妹友人', hair: '#78350f', top: '#fbbf24', long: true }
+                { name: '瑜妹', group: 'sign', hair: '#44403c', top: '#a78bfa', long: true },
+                { name: '瑜妹友人', group: 'sign', hair: '#78350f', top: '#fbbf24', long: true },
+                { name: '柏翰', group: 'photo', hair: '#292524', top: '#60a5fa', long: false },
+                { name: '佳蒨', group: 'photo', hair: '#57534e', top: '#f472b6', long: true },
+                { name: '邱弟', group: 'photo', hair: '#1c1917', top: '#34d399', long: false }
             ];
             const chibi = c => `
-                <svg viewBox="0 0 60 70" class="w-full max-w-[72px] mx-auto" aria-hidden="true">
+                <svg viewBox="0 0 60 70" class="w-full max-w-[64px] mx-auto" aria-hidden="true">
                     ${c.long ? `<path d="M10 34 Q8 8 30 8 Q52 8 50 34 L50 46 L10 46 Z" fill="${c.hair}"/>` : ''}
                     <path d="M14 68 Q14 46 30 46 Q46 46 46 68 Z" fill="${c.top}"/>
                     <circle cx="30" cy="30" r="18" fill="#fde2cf"/>
@@ -908,41 +883,24 @@
                     <circle cx="24" cy="32" r="2.2" fill="#292524"/><circle cx="36" cy="32" r="2.2" fill="#292524"/>
                     <ellipse cx="19" cy="38" rx="3.5" ry="2" fill="#fda4af" opacity=".7"/><ellipse cx="41" cy="38" rx="3.5" ry="2" fill="#fda4af" opacity=".7"/>
                     <path d="M26 39 Q30 43 34 39" stroke="#292524" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    ${c.group === 'photo' ? '<rect x="40" y="50" width="10" height="16" rx="2" fill="#334155"/><rect x="41.5" y="52" width="7" height="11" rx="1" fill="#c4b5fd"/>' : '<rect x="8" y="52" width="16" height="12" rx="1.5" fill="#fff1f2" stroke="#fb7185" stroke-width="1.5"/><path d="M8 53 L16 59 L24 53" stroke="#fb7185" stroke-width="1.2" fill="none"/>'}
                 </svg>`;
-            document.getElementById('crew').innerHTML = crew.map(c => `
-                <div class="card p-2 sm:p-3 text-center">
+            const render = (id, g) => document.getElementById(id).innerHTML = crew.filter(c => c.group === g).map(c => `
+                <div class="text-center rounded-2xl bg-stone-50 dark:bg-stone-800 p-2">
                     ${chibi(c)}
                     <p class="mt-1 text-xs sm:text-sm font-bold break-keep">${c.name}</p>
                 </div>`).join('');
-        })();
-
-        // ===== Light switch: which camera setup to use =====
-        (function () {
-            const scene = document.getElementById('lightScene');
-            const tip = document.getElementById('lightTip');
-            const TIPS = { bright: '天色還亮：用<b>拍立得</b>。', dark: '天暗、光線不夠：改用<b>手機＋相印機</b>，比較拍得清楚。' };
-            function setLight(mode) {
-                scene.dataset.light = mode;
-                scene.querySelector('.sky').setAttribute('fill', mode === 'dark' ? '#312e81' : '#bae6fd');
-                tip.innerHTML = TIPS[mode];
-                document.querySelectorAll('.light-btn').forEach(b => b.className = 'light-btn px-4 py-2 rounded-full transition-colors ' +
-                    (b.dataset.light === mode ? 'bg-rose-500 text-white shadow' : 'text-stone-600 dark:text-stone-300'));
-                document.querySelectorAll('.device').forEach(d => {
-                    d.classList.toggle('pick', d.dataset.for === mode);
-                    d.classList.toggle('dim', d.dataset.for !== mode);
-                });
-            }
-            document.querySelectorAll('.light-btn').forEach(b => b.addEventListener('click', () => setLight(b.dataset.light)));
-            setLight('bright');
+            render('crewSign', 'sign');
+            render('crewPhoto', 'photo');
         })();
 
         // ===== Checklist (saved in localStorage) =====
         (function () {
             const groups = [
                 { title: '🎁 布置（16:00）', color: 'text-amber-600 dark:text-amber-400', items: ['喜餅與喜餅袋（13 桌份）', '婚禮小物（13 桌份）', '座位看板', '賓客名字信封（含座位資訊）'] },
-                { title: '💌 禮桌', color: 'text-rose-500', items: ['卡片籃', '備用小卡與筆（給沒寫卡片的賓客）'] },
-                { title: '📸 拍照', color: 'text-violet-600 dark:text-violet-400', items: ['拍立得＋相紙＋電池', '手機（已連好相印機）', '相印機＋相紙', '行動電源與充電線'] },
-                { title: '📒 相簿', color: 'text-sky-600 dark:text-sky-400', items: ['相簿', '多色簽字筆', '背膠／相角貼', '濕紙巾（擦手、擦筆）'] }
+                { title: '💌 簽到桌', color: 'text-rose-500', items: ['卡片籃', '備用小卡與筆（給沒寫卡片的賓客）'] },
+                { title: '📸 拍照', color: 'text-violet-600 dark:text-violet-400', items: ['手機（已連好相印機）', '相印機＋相紙', '行動電源與充電線'] },
+                { title: '📒 相簿（放簽到桌）', color: 'text-sky-600 dark:text-sky-400', items: ['相簿', '多色簽字筆', '背膠／相角貼', '濕紙巾（擦手、擦筆）'] }
             ];
             const KEY = 'weddingChecklist';
             let state = {};
