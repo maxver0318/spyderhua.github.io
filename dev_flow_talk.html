@@ -128,7 +128,11 @@
                 <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-4" data-i18n="cover.kicker">技術分享會</p>
                 <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-tight" data-i18n="cover.title">我和 AI 助理 Max 的開發流程</h1>
                 <p class="mt-5 text-lg md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl" data-i18n="cover.sub">從一句話到網站上線：我用說的提需求，Max 寫程式、截圖、開 PR，我在手機上按 Merge。</p>
-                <svg class="w-full max-w-lg mt-8" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joe 和 Max" font-family="Inter, 'Noto Sans TC', sans-serif">
+                <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm md:text-base font-semibold">
+                    <span class="px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 ring-2 ring-amber-300 dark:ring-amber-700" data-i18n="cover.chipSay">🎙️ 重點：用說的，不用打字</span>
+                    <span class="px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300" data-i18n="cover.chipWs">🛠️ 最後有 workshop：換你說出一個網站</span>
+                </div>
+                <svg class="w-full max-w-lg mt-6" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joe 和 Max" font-family="Inter, 'Noto Sans TC', sans-serif">
                     <path d="M100 108 H262" stroke="#c7d2fe" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
                     <g class="fzone on" transform="translate(60 92)"><g class="hop" data-art="joe"></g>
                         <text y="46" text-anchor="middle" font-size="14" font-weight="700" class="fill-amber-700 dark:fill-amber-300">Joe</text></g>
@@ -151,11 +155,12 @@
                 <h2 class="text-3xl md:text-5xl font-bold mb-8" data-i18n="agenda.title">大綱</h2>
                 <ol class="grid sm:grid-cols-2 gap-4">
                     <li><button data-go="s-max" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">01</span><span class="font-bold text-lg" data-i18n="agenda.a1">認識 Max</span></button></li>
-                    <li><button data-go="s-tools" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">02</span><span class="font-bold text-lg" data-i18n="agenda.a2">分工與工具</span></button></li>
+                    <li><button data-go="s-tools" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">02</span><span class="font-bold text-lg" data-i18n="agenda.a2">分工與工具</span><span class="ml-2 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 align-middle" data-i18n="agenda.say">🎙️ 重點：用說的</span></button></li>
                     <li><button data-go="s-sites" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">03</span><span class="font-bold text-lg" data-i18n="agenda.a3">兩個網站、兩種上線方式</span></button></li>
                     <li><button data-go="s-flow" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">04</span><span class="font-bold text-lg" data-i18n="agenda.a4">一次改版的完整流程</span></button></li>
                     <li><button data-go="s-quality" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">05</span><span class="font-bold text-lg" data-i18n="agenda.a5">品質怎麼顧</span></button></li>
                     <li><button data-go="s-lessons" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">06</span><span class="font-bold text-lg" data-i18n="agenda.a6">踩過的坑</span></button></li>
+                    <li class="sm:col-span-2"><button data-go="s-ws" class="w-full text-left p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-emerald-600 dark:text-emerald-300 font-bold mr-2">07</span><span class="font-bold text-lg" data-i18n="agenda.a7">Workshop：換你用說的做出一個網站</span></button></li>
                 </ol>
             </div>
         </section>
@@ -275,6 +280,21 @@
                         <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">📱 Claude App · Typeless · GitHub App</span>
                         <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">🖥️ Claude Desktop · Git · Chrome＋Playwright</span>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key point: say it -->
+        <section class="slide" id="s-say" data-steps="3">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-amber-500 mb-2">02 · <span data-i18n="say.kicker">今天最重要的一件事</span></p>
+                <h2 class="text-4xl md:text-6xl font-bold mb-3"><span data-i18n="say.title1">🎙️ 用「</span><span class="text-amber-500" data-i18n="say.title2">說的</span><span data-i18n="say.title3">」，不用打字</span></h2>
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="say.sub">整套流程的起點，是我開口說話。我用 Typeless 做語音轉文字（STT）：它會去掉贅字，把我說的話整理成通順的文字，再送給 Max。</p>
+                <div id="saySpeech"></div>
+                <div class="grid md:grid-cols-3 gap-4 mt-6">
+                    <div data-f="3" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm"><h3 class="font-bold md:text-lg" data-i18n="say.r1">⚡ 比打字快</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="say.r1d">想到就說，不用找鍵盤，也不怕打錯字。</p></div>
+                    <div data-f="3" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm"><h3 class="font-bold md:text-lg" data-i18n="say.r2">🧠 說得比較完整</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="say.r2d">開口時自然會講背景和原因，AI 比較不會誤會你要什麼。</p></div>
+                    <div data-f="3" class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm"><h3 class="font-bold md:text-lg" data-i18n="say.r3">🚶 隨時隨地</h3><p class="text-sm text-slate-600 dark:text-slate-400 mt-1" data-i18n="say.r3d">通勤、走路的時候，拿起手機就能交代需求。</p></div>
                 </div>
             </div>
         </section>
@@ -642,13 +662,65 @@
             </div>
         </section>
 
+        <!-- Workshop -->
+        <section class="slide" id="s-ws" data-steps="0" data-auto="ws">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.title">換你了：30 分鐘，用說的做出一個網站</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.sub">不用會寫程式。從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。</p>
+                <div id="wsTimeline" class="w-full max-w-4xl mx-auto mb-6"></div>
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                    <p class="font-bold mb-3" data-i18n="ws.prep">開始前準備好：</p>
+                    <ul id="wsPrep" class="flex flex-wrap gap-2 text-sm"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s-ws-github" data-steps="3">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop · STEP 1–3</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.ghTitle">先在 GitHub 幫網站準備一個家</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.ghSub">約 10 分鐘。做完這三步，你就有一個空的網站，等著放內容。</p>
+                <div id="wsGithub" class="grid md:grid-cols-3 gap-4"></div>
+            </div>
+        </section>
+
+        <section class="slide" id="s-ws-say" data-steps="2">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-amber-500 mb-2">07 · Workshop · STEP 4</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2"><span data-i18n="ws.sayTitle1">🎙️ 用「</span><span class="text-amber-500" data-i18n="say.title2">說的</span><span data-i18n="ws.sayTitle2">」描述你的網站</span></h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.saySub">這一步請不要打字。打開 Claude，按下 Typeless，對著手機把這五件事說出來，用自己的話就好。</p>
+                <div class="grid md:grid-cols-2 gap-6 items-start">
+                    <div>
+                        <ol id="wsPoints" class="space-y-2"></ol>
+                        <p data-f="2" class="mt-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-900/60 text-sm" data-i18n="ws.sayTip">💡 說錯沒關係，Typeless 會去掉「嗯、那個」；說完覺得哪裡不對，再補一句「剛剛那個改成…」就好。</p>
+                    </div>
+                    <div data-f="2" id="wsSpeakPrompt"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="s-ws-ship" data-steps="3">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop · STEP 5–6</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.shipTitle">放上 GitHub，打開你的網站</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.shipSub">上傳之後等一兩分鐘，你的網址就能分享給大家了。</p>
+                <div class="grid md:grid-cols-3 gap-4 items-start">
+                    <div data-f="1" id="wsUpload"></div>
+                    <div data-f="2" id="wsLive"></div>
+                    <div data-f="3" id="wsChangePrompt"></div>
+                </div>
+                <p data-f="3" class="mt-6 text-center text-xl md:text-3xl font-bold"><span class="text-emerald-600 dark:text-emerald-300">https://</span><span class="px-2 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300" data-i18n="ws.yourname">你的帳號</span><span class="text-emerald-600 dark:text-emerald-300">.github.io</span> 🎉</p>
+            </div>
+        </section>
+
         <!-- 15. Thanks -->
         <section class="slide" id="s-end" data-steps="0">
             <div class="slide-inner items-center text-center">
                 <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-4">Q &amp; A</p>
                 <h2 class="text-4xl md:text-6xl font-bold mb-4" data-i18n="end.title">謝謝大家！</h2>
                 <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mb-10" data-i18n="end.sub">我負責想清楚要什麼、看過再上線；其餘的，交給 Max。</p>
-                <div class="grid sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl text-left">
                     <a href="index.html" class="p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-amber-200 dark:border-amber-900/60 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <p class="text-xs font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-300" data-i18n="sites.joeTag">我的網站</p>
                         <p class="font-bold break-all">spyderhua.github.io</p>
@@ -660,6 +732,10 @@
                     <a href="site_design.html" class="p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 transition-transform">
                         <p class="text-xs font-semibold uppercase tracking-wide text-slate-500" data-i18n="end.more">完整文字版</p>
                         <p class="font-bold" data-i18n="end.moreTitle">AI 協作開發流程</p>
+                    </a>
+                    <a href="site_design.html#workshop" class="p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm hover:-translate-y-0.5 transition-transform">
+                        <p class="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-300" data-i18n="end.ws">Workshop</p>
+                        <p class="font-bold" data-i18n="end.wsTitle">步驟與提示詞</p>
                     </a>
                 </div>
             </div>
@@ -680,6 +756,8 @@
     </footer>
 </div>
 
+    <script src="prompt-ui.js"></script>
+    <script src="workshop.js"></script>
     <script>
         const i18n = {
             zh: {
@@ -731,6 +809,19 @@
                 'skill.s1': '開分支、截圖、照固定格式開 PR', 'skill.s2': '把我的提示詞去敏後整理到網站',
                 'lesson.title': '踩過的坑，變成新的規則', 'lesson.sub': '每次出錯，Max 都會第一時間說清楚，再把教訓寫進記憶或 Skill。',
                 'lesson.problem': '發生什麼事', 'lesson.rule': '現在的做法',
+                'cover.chipSay': '🎙️ 重點：用說的，不用打字', 'cover.chipWs': '🛠️ 最後有 workshop：換你說出一個網站',
+                'agenda.say': '🎙️ 重點：用說的', 'agenda.a7': 'Workshop：換你用說的做出一個網站',
+                'say.kicker': '今天最重要的一件事', 'say.title1': '🎙️ 用「', 'say.title2': '說的', 'say.title3': '」，不用打字',
+                'say.sub': '整套流程的起點，是我開口說話。我用 Typeless 做語音轉文字（STT）：它會去掉贅字，把我說的話整理成通順的文字，再送給 Max。',
+                'say.r1': '⚡ 比打字快', 'say.r1d': '想到就說，不用找鍵盤，也不怕打錯字。',
+                'say.r2': '🧠 說得比較完整', 'say.r2d': '開口時自然會講背景和原因，AI 比較不會誤會你要什麼。',
+                'say.r3': '🚶 隨時隨地', 'say.r3d': '通勤、走路的時候，拿起手機就能交代需求。',
+                'ws.title': '換你了：30 分鐘，用說的做出一個網站', 'ws.sub': '不用會寫程式。從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。', 'ws.prep': '開始前準備好：',
+                'ws.ghTitle': '先在 GitHub 幫網站準備一個家', 'ws.ghSub': '約 10 分鐘。做完這三步，你就有一個空的網站，等著放內容。',
+                'ws.sayTitle1': '🎙️ 用「', 'ws.sayTitle2': '」描述你的網站', 'ws.saySub': '這一步請不要打字。打開 Claude，按下 Typeless，對著手機把這五件事說出來，用自己的話就好。',
+                'ws.sayTip': '💡 說錯沒關係，Typeless 會去掉「嗯、那個」；說完覺得哪裡不對，再補一句「剛剛那個改成…」就好。',
+                'ws.shipTitle': '放上 GitHub，打開你的網站', 'ws.shipSub': '上傳之後等一兩分鐘，你的網址就能分享給大家了。', 'ws.yourname': '你的帳號',
+                'end.ws': 'Workshop', 'end.wsTitle': '步驟與提示詞',
                 'end.title': '謝謝大家！', 'end.sub': '我負責想清楚要什麼、看過再上線；其餘的，交給 Max。', 'end.more': '完整文字版', 'end.moreTitle': 'AI 協作開發流程'
             },
             en: {
@@ -782,6 +873,19 @@
                 'skill.s1': 'Branch, screenshot, open a PR in the fixed format', 'skill.s2': 'Sanitize my prompts and add them to the site',
                 'lesson.title': 'Every mistake became a new rule', 'lesson.sub': 'When something goes wrong, Max says so right away, then writes the lesson into its memory or a Skill.',
                 'lesson.problem': 'What happened', 'lesson.rule': 'What we do now',
+                'cover.chipSay': '🎙️ Key point: say it, don\'t type it', 'cover.chipWs': '🛠️ Workshop at the end: speak a website of your own',
+                'agenda.say': '🎙️ Key point: say it', 'agenda.a7': 'Workshop: your turn to speak a website into being',
+                'say.kicker': 'The one thing to take away', 'say.title1': '🎙️ ', 'say.title2': 'Say it', 'say.title3': ", don't type it",
+                'say.sub': 'The whole workflow starts with me talking. I use Typeless for speech-to-text (STT): it drops the filler words, turns what I said into clean text, and that goes to Max.',
+                'say.r1': '⚡ Faster than typing', 'say.r1d': 'Say it the moment you think of it: no keyboard, no typos.',
+                'say.r2': '🧠 More complete', 'say.r2d': 'When you talk you naturally give background and reasons, so the AI is less likely to misunderstand.',
+                'say.r3': '🚶 Anywhere', 'say.r3d': 'Commuting or out for a walk, just pick up your phone and ask.',
+                'ws.title': 'Your turn: build a website in 30 minutes, by talking', 'ws.sub': 'No coding needed. Start by signing up for GitHub, follow 6 steps, and finish by opening a URL of your own.', 'ws.prep': 'Have these ready:',
+                'ws.ghTitle': 'First, give your site a home on GitHub', 'ws.ghSub': 'About 10 minutes. After these three steps you have an empty website waiting for content.',
+                'ws.sayTitle1': '🎙️ ', 'ws.sayTitle2': ': describe your site', 'ws.saySub': "Don't type this step. Open Claude, start Typeless and say these five things into your phone, in your own words.",
+                'ws.sayTip': '💡 Mistakes are fine: Typeless drops the "um"s, and if something comes out wrong, just add "actually, change that to…".',
+                'ws.shipTitle': 'Put it on GitHub and open your site', 'ws.shipSub': 'A minute or two after uploading, your URL is ready to share.', 'ws.yourname': 'yourname',
+                'end.ws': 'Workshop', 'end.wsTitle': 'Steps and prompts',
                 'end.title': 'Thank you!', 'end.sub': 'I work out what I want and check it before it ships; Max handles the rest.', 'end.more': 'Full write-up', 'end.moreTitle': 'AI-Assisted Workflow'
             }
         };
@@ -947,6 +1051,12 @@
                 renderStepCard(document.getElementById('maxCard'), step, s, MAX_FLOW.length);
                 highlight(document.getElementById('maxList'), s);
             },
+            's-say'(s) {
+                workshopSpeechStep(document.querySelector('#saySpeech .ws-speech'), Math.min(s, 2));
+            },
+            's-ws-say'(s) {
+                [...document.getElementById('wsPoints').children].forEach((li, i) => li.classList.toggle('f-on', s >= 1));
+            },
             's-pr'(s) {
                 [...document.getElementById('prFormat').children].forEach((li, i) => li.classList.toggle('f-on', i < s * 2));
             },
@@ -982,7 +1092,10 @@
                 document.getElementById(finish).classList.toggle('done', idx === laneData.xs.length - 1);
             });
         }
-        const AUTO = { race: { count: RACE.joe.seq.length, tick: setRace, ms: 1300 } };
+        const AUTO = {
+            race: { count: RACE.joe.seq.length, tick: setRace, ms: 1300 },
+            ws: { count: WORKSHOP.steps.length, tick: t => workshopTimelineStep(document.querySelector('#wsTimeline svg'), t, t === 0), ms: 1400 }
+        };
         let autoTimer = null;
         function startAuto(name) {
             clearInterval(autoTimer);
@@ -1026,6 +1139,22 @@
                 li.appendChild(body);
                 return li;
             }));
+            // Workshop (shared with site_design.html#workshop via workshop.js)
+            document.getElementById('saySpeech').replaceChildren(workshopSpeech(lang));
+            document.getElementById('wsTimeline').replaceChildren(workshopTimeline(lang));
+            document.getElementById('wsPrep').replaceChildren(...WORKSHOP.prep.map(item => el('li', 'px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 font-semibold', `${item.icon} ${item[lang]}`)));
+            document.getElementById('wsGithub').replaceChildren(...[0, 1, 2].map(i => { const c = workshopStepCard(i, lang, { compact: true }); c.dataset.f = i + 1; return c; }));
+            document.getElementById('wsPoints').replaceChildren(...WORKSHOP.points[lang].map((text, i) => {
+                const li = el('li', 'flex items-center p-3 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/60 md:text-lg font-semibold');
+                li.dataset.f = '';
+                li.style.transitionDelay = `${i * 0.12}s`;
+                li.append(el('span', 'w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center mr-3 shrink-0', String(i + 1)), el('span', '', text));
+                return li;
+            }));
+            document.getElementById('wsSpeakPrompt').replaceChildren(workshopPromptCard('speak', lang));
+            document.getElementById('wsUpload').replaceChildren(workshopStepCard(4, lang, { compact: true }));
+            document.getElementById('wsLive').replaceChildren(workshopStepCard(5, lang, { compact: true }));
+            document.getElementById('wsChangePrompt').replaceChildren(workshopPromptCard('change', lang));
             document.getElementById('lessons').replaceChildren(...LESSONS.map(item => {
                 const card = el('div', 'p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm');
                 card.dataset.f = '';
@@ -1098,7 +1227,7 @@
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             const tag = (e.target.tagName || '').toLowerCase();
             if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) {
-                if ((e.key === ' ' || e.key === 'Enter') && (tag === 'button' || tag === 'a')) return;
+                if ((e.key === ' ' || e.key === 'Enter') && ['button', 'a', 'summary'].includes(tag)) return;
                 e.preventDefault(); next();
             } else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
             else if (e.key === 'Home') go(0, 0);
@@ -1108,7 +1237,7 @@
         // Swipe left / right on touch screens
         let touch = null;
         const slidesEl = document.getElementById('slides');
-        slidesEl.addEventListener('touchstart', e => { touch = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+        slidesEl.addEventListener('touchstart', e => { touch = e.target.closest('pre') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
         slidesEl.addEventListener('touchend', e => {
             if (!touch) return;
             const dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;

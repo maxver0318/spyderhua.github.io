@@ -1,0 +1,159 @@
+// Workshop "speak your own website", shared by site_design.html#workshop and the slides in dev_flow_talk.html.
+// Edit the steps, prompts and speech demo here and both the web page and the slide deck change together.
+// Needs prompt-ui.js (promptBlock) and the page's .walk / .mover / .fzone / .spark CSS.
+const WORKSHOP = {
+    prep: [
+        { icon: '📱', zh: '手機或筆電', en: 'A phone or laptop' },
+        { icon: '✉️', zh: '一個 Email', en: 'An email address' },
+        { icon: '🤖', zh: 'Claude 帳號（免費版就能開始）', en: 'A Claude account (the free plan is enough to start)' },
+        { icon: '🎙️', zh: 'Typeless（或手機內建的語音輸入）', en: "Typeless (or your phone's built-in voice typing)" }
+    ],
+    steps: [
+        { icon: '🪪', min: 5, zh: ['建立 GitHub 帳號', 'GitHub 是放網站檔案的地方，也會免費幫你把它變成網站。', ['到 github.com/signup，用 Email 註冊並完成驗證', '帳號名稱會變成網址的一部分：帳號 joe → joe.github.io', '建議用英文小寫、好記的名字']],
+            en: ['Create a GitHub account', 'GitHub stores your site files and turns them into a website for free.', ['Sign up at github.com/signup with your email and verify it', 'Your username becomes part of the URL: joe → joe.github.io', 'Pick something short, lowercase and easy to remember']], short: { zh: '帳號', en: 'Account' } },
+        { icon: '📁', min: 3, zh: ['建立網站的 repo', 'repo 就是一個專案資料夾，名稱要一字不差。', ['右上角「＋」→ New repository', 'Repository name 填：你的帳號.github.io', '選 Public，勾選 Add a README file → Create repository']],
+            en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
+        { icon: '🌐', min: 2, zh: ['開啟 GitHub Pages', '告訴 GitHub 要把哪個分支發佈成網站。', ['repo 頁面 → Settings → Pages', 'Source 選 Deploy from a branch', 'Branch 選 main、/ (root) → Save']],
+            en: ['Turn on GitHub Pages', 'Tell GitHub which branch to publish as a website.', ['In the repo: Settings → Pages', 'Source: Deploy from a branch', 'Branch: main, / (root) → Save']], short: { zh: 'Pages', en: 'Pages' } },
+        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（claude.ai 網頁或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸', 'Claude 會做出一個 index.html，不滿意就再說一次']],
+            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (claude.ai or the mobile app)', 'Cover the five points in "Speak your site" below; no need to read it word for word', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
+        { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（最簡單）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（進階）：用 Claude Code（claude.ai/code，需要付費方案）連結這個 repo，直接說「幫我推送到 main」']],
+            en: ['Put it on GitHub', 'Two ways; pick one.', ['Option A (easiest): in the repo, Add file → Upload files, drop in index.html → Commit changes', 'Option B (advanced): connect the repo to Claude Code (claude.ai/code, paid plan) and just say "push it to main"']], short: { zh: '上傳', en: 'Upload' } },
+        { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', '拿到新的 index.html，用同樣的方法再上傳']],
+            en: ['Open it, then say it again', 'Your site goes live within a minute or two. Want changes? Keep talking.', ['Open https://yourname.github.io', 'Want tweaks? Use "Change your site" below and say it again', 'Upload the new index.html the same way']], short: { zh: '上線', en: 'Live' } }
+    ],
+    // What I actually say vs. what Typeless writes down (STT that drops filler words).
+    speech: {
+        zh: { raw: [['嗯…', 1], '我想要做一個網站，', ['就是…那個…', 1], '介紹我自己，然後', ['呃…', 1], '要有我做過的專案，', ['對，', 1], '然後手機上也要好看。'],
+            clean: '我想做一個介紹自己的網站，要有我做過的專案，手機上也要好看。', rawLabel: '🎙️ 我說的', cleanLabel: '✍️ Typeless 整理後' },
+        en: { raw: [['Um…', 1], 'I want to make a website, ', ['like… you know…', 1], 'about me, and ', ['uh…', 1], "it should have the projects I've done, ", ['yeah, ', 1], 'and look good on phones too.'],
+            clean: "I want a website about me with the projects I've done. It should look good on phones too.", rawLabel: '🎙️ What I said', cleanLabel: '✍️ What Typeless wrote' }
+    },
+    // The five points to cover when speaking your site.
+    points: {
+        zh: ['我是誰', '網站給誰看', '要有哪些區塊', '什麼風格', '手機也要好看'],
+        en: ['Who I am', 'Who it is for', 'Which sections', 'What style', 'Works on phones']
+    },
+    prompts: [
+        { id: 'speak', title: { zh: '說出你的網站', en: 'Speak your site' },
+            desc: { zh: '第一次用：照著這五個重點，用說的講給 Claude。〔方括號〕換成你自己的內容。', en: 'First time: say these five points to Claude. Replace the 〔brackets〕 with your own details.' },
+            prompt: {
+                zh: '幫我做一個個人網站，只用一個 index.html，可以直接放到 GitHub Pages。\n我是〔你的名字〕，在〔公司或學校〕做〔你的工作或專長〕。\n網站給〔誰〕看，希望他們看完記得〔你最想讓人記住的一件事〕。\n要有這幾個區塊：自我介紹、〔作品或專案〕、聯絡方式。\n風格：〔例如：簡潔、深藍色、有一點可愛〕。\n手機和電腦都要好看，也要有深色模式。\n做好後告訴我怎麼上傳到 GitHub。',
+                en: 'Make me a personal website as a single index.html that I can put straight on GitHub Pages.\nI\'m 〔your name〕, and I do 〔your job or specialty〕 at 〔company or school〕.\nIt\'s for 〔who〕, and I want them to remember 〔the one thing you most want people to remember〕.\nInclude these sections: about me, 〔work or projects〕, and contact.\nStyle: 〔e.g. clean, navy blue, a little playful〕.\nIt should look good on phones and computers, with a dark mode.\nWhen it\'s done, tell me how to upload it to GitHub.'
+            } },
+        { id: 'change', title: { zh: '修改網站', en: 'Change your site' },
+            desc: { zh: '上線之後：說出想改的地方，拿到新版再上傳。', en: "Once it's live: say what to change, then upload the new version." },
+            prompt: {
+                zh: '我的網站上線了：https://〔你的帳號〕.github.io\n幫我改這幾個地方：〔例如：標題字再大一點、多一個作品區塊、主色換成綠色〕。\n一樣給我完整的 index.html，並告訴我改了什麼。',
+                en: 'My site is live at https://〔yourname〕.github.io\nPlease change: 〔e.g. a bigger title, one more projects section, green as the main color〕.\nGive me the full index.html again, and tell me what you changed.'
+            } }
+    ]
+};
+
+function wsEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+// Timeline: a "you" chibi walks through the six steps; the speaking step is highlighted in amber.
+function workshopTimeline(lang) {
+    const you = lang === 'zh' ? '你' : 'You';
+    const stations = WORKSHOP.steps.map((step, i) => {
+        const x = 60 + i * 100, color = step.speak ? '#f59e0b' : '#6366f1';
+        return `<g class="fzone ws-st" data-z="${i}" transform="translate(${x} 82)">
+            <circle r="21" class="fill-white dark:fill-slate-800" stroke="${color}" stroke-width="${step.speak ? 3.5 : 2.5}"/>
+            <text y="6" text-anchor="middle" font-size="17">${step.icon}</text>
+            <text y="42" text-anchor="middle" font-size="13" font-weight="700" class="${step.speak ? 'fill-amber-600 dark:fill-amber-300' : 'fill-slate-700 dark:fill-slate-200'}">${step.short[lang]}</text>
+            <text y="58" text-anchor="middle" font-size="11" class="fill-slate-500 dark:fill-slate-400">${step.min} ${lang === 'zh' ? '分鐘' : 'min'}</text>
+        </g>`;
+    }).join('');
+    const svg = `<svg class="w-full block" viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workshop" font-family="Inter, 'Noto Sans TC', sans-serif">
+        <path d="M60 82 H560" stroke="#c7d2fe" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+        ${stations}
+        <g class="ws-done" transform="translate(560 82)"><text class="spark" x="14" y="-18" font-size="16">✨</text><text class="spark" x="-30" y="-20" font-size="14">✨</text></g>
+        <g class="ws-you mover" style="transform: translate(60px, 36px)">
+            <g transform="scale(.6)"><g class="walk"><g transform="translate(-30 -40)">
+                <path d="M14 68 Q14 46 30 46 Q46 46 46 68 Z" fill="#10b981"/>
+                <circle cx="30" cy="30" r="18" fill="#fde2cf"/>
+                <path d="M12 26 Q14 10 30 10 Q46 10 48 26 Q44 18 36 18 Q30 22 22 18 Q16 20 12 26 Z" fill="#78350f"/>
+                <circle cx="24" cy="32" r="2.2" fill="#292524"/><circle cx="36" cy="32" r="2.2" fill="#292524"/>
+                <ellipse cx="19" cy="38" rx="3.5" ry="2" fill="#fda4af" opacity=".7"/><ellipse cx="41" cy="38" rx="3.5" ry="2" fill="#fda4af" opacity=".7"/>
+                <path d="M26 39 Q30 43 34 39" stroke="#292524" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            </g></g></g>
+            <text x="22" y="-14" font-size="12" font-weight="700" class="fill-emerald-600 dark:fill-emerald-300">${you}</text>
+        </g>
+    </svg>`;
+    const wrap = wsEl('div');
+    wrap.innerHTML = svg;
+    return wrap.firstElementChild;
+}
+function workshopTimelineStep(svg, s, instant) {
+    const you = svg.querySelector('.ws-you');
+    you.classList.toggle('instant', !!instant);
+    you.style.transform = `translate(${60 + s * 100}px, 36px)`;
+    svg.querySelectorAll('.ws-st').forEach(g => g.classList.toggle('on', Number(g.dataset.z) === s));
+    svg.querySelector('.ws-done').classList.toggle('done', s === WORKSHOP.steps.length - 1);
+}
+
+// One step as a card. options.compact drops the intro sentence (used on slides).
+function workshopStepCard(i, lang, options = {}) {
+    const step = WORKSHOP.steps[i], [title, desc, items] = step[lang];
+    const card = wsEl('div', 'p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border ' + (step.speak ? 'border-2 border-amber-300 dark:border-amber-700' : 'border-slate-100 dark:border-slate-700'));
+    const head = wsEl('div', 'flex items-center justify-between gap-2 mb-2');
+    const num = wsEl('p', 'text-xs font-bold ' + (step.speak ? 'text-amber-600 dark:text-amber-300' : 'text-indigo-500'), `STEP ${i + 1} · ${step.min} ${lang === 'zh' ? '分鐘' : 'min'}`);
+    head.appendChild(num);
+    if (step.speak) head.appendChild(wsEl('span', 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300', lang === 'zh' ? '🎙️ 用說的' : '🎙️ Say it'));
+    card.append(head, wsEl('h3', 'font-bold text-lg md:text-xl', `${step.icon} ${title}`));
+    if (!options.compact) card.appendChild(wsEl('p', 'text-sm text-slate-600 dark:text-slate-400 mt-1', desc));
+    const list = wsEl('ul', 'mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300');
+    items.forEach(text => {
+        const li = wsEl('li', 'flex');
+        li.append(wsEl('span', 'mr-2 text-slate-400', '•'), wsEl('span', '', text));
+        list.appendChild(li);
+    });
+    card.appendChild(list);
+    if (step.code) card.appendChild(wsEl('code', 'mt-3 block w-fit max-w-full overflow-x-auto whitespace-nowrap text-xs px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-indigo-600 dark:text-indigo-300', lang === 'zh' ? step.code : step.codeEn));
+    return card;
+}
+
+// A prompt card, using the site-wide promptBlock so it looks and copies like every other prompt.
+function workshopPromptCard(id, lang) {
+    const p = WORKSHOP.prompts.find(item => item.id === id);
+    const card = wsEl('article', 'bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-6 flex flex-col');
+    card.append(wsEl('h3', 'font-bold text-lg', p.title[lang]), wsEl('p', 'text-sm text-slate-600 dark:text-slate-400 mt-1 mb-5', p.desc[lang]));
+    const actions = wsEl('div', 'mt-auto');
+    actions.appendChild(promptBlock(p.prompt[lang], { lang, label: p.title[lang] }));
+    card.appendChild(actions);
+    return card;
+}
+
+// Speech demo: raw speech → filler words struck out → clean text. Call workshopSpeechStep(node, 0..2).
+function workshopSpeech(lang) {
+    const s = WORKSHOP.speech[lang];
+    const wrap = wsEl('div', 'ws-speech grid md:grid-cols-[1fr,auto,1fr] gap-3 items-stretch');
+    const raw = wsEl('div', 'p-4 md:p-5 rounded-2xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/60');
+    raw.appendChild(wsEl('p', 'text-xs font-bold text-amber-600 dark:text-amber-300 mb-2', s.rawLabel));
+    const rawText = wsEl('p', 'md:text-lg leading-relaxed');
+    s.raw.forEach(part => {
+        if (Array.isArray(part)) rawText.appendChild(wsEl('span', 'ws-filler rounded px-0.5 bg-amber-100 dark:bg-amber-900/40 transition-all duration-500', part[0]));
+        else rawText.appendChild(document.createTextNode(part));
+    });
+    raw.appendChild(rawText);
+    const arrow = wsEl('div', 'ws-arrow flex md:flex-col items-center justify-center gap-1 text-sm font-bold text-slate-400 transition-colors duration-500');
+    arrow.append(wsEl('span', 'text-2xl md:rotate-0 rotate-90', '→'), wsEl('span', '', 'Typeless'));
+    const clean = wsEl('div', 'ws-clean p-4 md:p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-900/60 transition-opacity duration-500');
+    clean.append(wsEl('p', 'text-xs font-bold text-indigo-600 dark:text-indigo-300 mb-2', s.cleanLabel), wsEl('p', 'md:text-lg leading-relaxed font-semibold', s.clean));
+    wrap.append(raw, arrow, clean);
+    return wrap;
+}
+function workshopSpeechStep(node, s) {
+    node.querySelectorAll('.ws-filler').forEach(f => {
+        ['line-through', 'opacity-40'].forEach(c => f.classList.toggle(c, s >= 1));
+    });
+    const arrow = node.querySelector('.ws-arrow');
+    arrow.classList.toggle('text-indigo-500', s >= 1);
+    arrow.classList.toggle('text-slate-400', s < 1);
+    node.querySelector('.ws-clean').classList.toggle('opacity-0', s < 2);
+}
