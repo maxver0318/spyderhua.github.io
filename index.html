@@ -375,6 +375,34 @@
             <!-- 專案卡片：每張 <a data-project> 標上 data-date（加入網站的日期時間）與 data-cat（分類）。
                  網頁載入後依 data-date 由新到舊自動排序，data-pin 的卡片固定排最前面。新增專案只要貼一張卡片並填好這兩個屬性。 -->
             <div id="projectGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                <!-- Dev-flow talk slides (dev_flow_talk.html) Project Card -->
+                <a data-project data-date="2026-12-14T12:00" data-cat="teach" href="dev_flow_talk.html" target="_blank" rel="noopener noreferrer" class="group block bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="h-32 md:h-48 bg-slate-900 flex items-center justify-center relative overflow-hidden">
+                        <svg class="w-full h-full p-6" viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- projector screen with a tiny flowchart -->
+                            <rect x="30" y="8" width="140" height="6" rx="3" fill="#64748b" />
+                            <rect x="36" y="14" width="128" height="78" rx="4" fill="#f8fafc" />
+                            <rect x="48" y="40" width="26" height="18" rx="4" fill="#fde68a" stroke="#f59e0b" stroke-width="2" />
+                            <rect x="87" y="40" width="26" height="18" rx="4" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" />
+                            <rect x="126" y="40" width="26" height="18" rx="4" fill="#d1fae5" stroke="#10b981" stroke-width="2" />
+                            <path d="M75 49 H85 M114 49 H124" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3" />
+                            <rect x="48" y="70" width="104" height="5" rx="2.5" fill="#e2e8f0" />
+                            <rect x="48" y="70" width="52" height="5" rx="2.5" fill="#6366f1" />
+                            <path d="M100 92 V104 M86 112 L100 104 L114 112" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" />
+                            <text x="100" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Joe × Max</text>
+                        </svg>
+                        <span class="absolute top-3 left-3 inline-flex items-center text-xs font-bold text-white bg-indigo-500 rounded-full px-3 py-1 shadow-lg" data-i18n="proj.talk.badge">簡報</span>
+                        <div class="absolute inset-0 bg-indigo-600/10 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold" data-i18n="proj.talk.title">技術分享：我和 AI 的開發流程</h3>
+                            <svg class="w-5 h-5 text-slate-300 group-hover:text-indigo-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm" data-i18n="proj.talk.desc">「AI 協作開發流程」的簡報版：用方向鍵一步步播放動畫流程圖，介紹我和 Max 怎麼分工，以及我的網站和 Max 的網站各自怎麼新增內容。</p>
+                    </div>
+                </a>
+
                 <!-- Dinner fortune sticks (dinner.html) Project Card -->
                 <a data-project data-date="2026-12-14T00:00" data-cat="life" href="dinner.html" target="_blank" rel="noopener noreferrer" class="group block bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl hover:-translate-y-1 transition-all">
                     <div class="h-32 md:h-48 bg-slate-900 flex items-center justify-center relative overflow-hidden">
@@ -1049,6 +1077,7 @@
                 'edu.nctu.title': '多媒體工程研究所 碩士', 'edu.nctu.school': '國立交通大學 (NCTU)', 'edu.nctu.lab': '計算機圖學與多媒體實驗室・指導教授 黃世強', 'edu.nctu.thesisLabel': '碩士論文', 'edu.nctu.thesis': '具有情緒之人群模擬及導覽技術之互動式虛擬導覽系統', 'edu.nctu.thesisDesc': '以頭戴式顯示器操作的 VR 虛擬導覽系統，比較五種導覽模式並結合具情緒的虛擬人群，以使用者測試驗證對沉浸感的影響。', 'edu.nctu.pubLabel': '期刊論文', 'edu.yzu.title': '資訊工程學系 學士', 'edu.yzu.school': '元智大學 (YZU)',
                 'skills.sub': '核心技術能力與開發工具。', 'skills.ai.name': 'AI 輔助開發', 'skills.ai.desc': '以 Copilot、Claude Code 協作寫程式與 Code Review，並撰寫自訂 Skill 把重複流程自動化', 'skills.fe': '前端開發', 'skills.be': '後端開發', 'skills.sys': '系統程式設計', 'skills.os': '系統與環境', 'skills.app': '應用程式開發', 'skills.db': '資料庫設計與效能調校',
                 'proj.search.label': '搜尋專案', 'proj.search.ph': '搜尋專案…', 'proj.empty': '找不到相關專案，換個關鍵字試試。', 'proj.showAll': '看全部 {n} 個專案', 'proj.less': '收合', 'proj.cat.all': '全部', 'proj.cat.design': '系統設計', 'proj.cat.tool': '工具', 'proj.cat.teach': '教學', 'proj.cat.life': '生活', 'proj.cat.intro': '介紹',
+                'proj.talk.badge': '簡報', 'proj.talk.title': '技術分享：我和 AI 的開發流程', 'proj.talk.desc': '「AI 協作開發流程」的簡報版：用方向鍵一步步播放動畫流程圖，介紹我和 Max 怎麼分工，以及我的網站和 Max 的網站各自怎麼新增內容。',
                 'proj.dinner.badge': '晚餐抽籤', 'proj.dinner.title': '楠梓今晚吃什麼？', 'proj.dinner.desc': '晚餐抽籤筒：選好預算和想吃的類型，搖一搖就從高雄楠梓區常見的晚餐抽出一支籤，再用 Google 地圖找附近的店。',
                 'proj.muse.badge': 'Meta Muse', 'proj.muse.title': '我和 Muse：讓 AI 幫我整理 Gmail', 'proj.muse.desc': '用 Meta 的 AI 助理 Muse 連結 Gmail 和 Google 日曆，把銀行推銷、信貸、F1 廣告這類信整理成摘要，看完一次移到垃圾桶。',
                 'proj.wedding.badge': '婚禮工作人員', 'proj.wedding.title': '侑霖 & 瑜維 婚禮工作人員手冊', 'proj.wedding.desc': '2027/1/1 一德洋樓婚宴，給工作人員的當天小抄：時間軸、場地示意圖、簽到桌收卡片與拍照相簿的分工和注意事項。',
@@ -1077,6 +1106,7 @@
                 'edu.nctu.title': 'Master of Multimedia Engineering', 'edu.nctu.school': 'National Chiao Tung University (NCTU)', 'edu.nctu.lab': 'Computer Graphics and Multimedia Lab · Advisor: Prof. Sai-Keung Wong', 'edu.nctu.thesisLabel': 'Master’s thesis', 'edu.nctu.thesis': 'An Interactive Virtual Tour System based on Emotional Crowd Simulation and Travelling Techniques', 'edu.nctu.thesisDesc': 'A VR virtual tour system operated with a head-mounted display, comparing five travel modes and an emotional virtual crowd through user studies on immersion.', 'edu.nctu.pubLabel': 'Journal publication', 'edu.yzu.title': 'Bachelor of Computer Science and Engineering', 'edu.yzu.school': 'Yuan Ze University (YZU)',
                 'skills.sub': 'Core technical competencies and tools.', 'skills.ai.name': 'AI-Assisted Development', 'skills.ai.desc': 'Pair-programming & code review with Copilot and Claude Code; custom Skills to automate repetitive workflows', 'skills.fe': 'Front-End Development', 'skills.be': 'Back-End Development', 'skills.sys': 'System Programming', 'skills.os': 'System & Environment', 'skills.app': 'Application Development', 'skills.db': 'Database Design & Tuning',
                 'proj.search.label': 'Search projects', 'proj.search.ph': 'Search projects…', 'proj.empty': 'No matching projects. Try another keyword.', 'proj.showAll': 'Show all {n} projects', 'proj.less': 'Show less', 'proj.cat.all': 'All', 'proj.cat.design': 'System Design', 'proj.cat.tool': 'Tools', 'proj.cat.teach': 'Tutorials', 'proj.cat.life': 'Life', 'proj.cat.intro': 'About Me',
+                'proj.talk.badge': 'Slides', 'proj.talk.title': 'Tech Talk: How AI and I Build Things', 'proj.talk.desc': 'The slide-deck version of AI-Assisted Workflow: step through animated flowcharts with the arrow keys to see how Max and I split the work, and how new content reaches my site and Max\'s.',
                 'proj.dinner.badge': 'Dinner draw', 'proj.dinner.title': "What's for Dinner in Nanzi?", 'proj.dinner.desc': 'A dinner fortune tube: set your budget and cravings, give it a shake, and draw a stick from dinners common in Nanzi, Kaohsiung — then find a nearby place on Google Maps.',
                 'proj.muse.badge': 'Meta Muse', 'proj.muse.title': 'Me and Muse: AI Tidies My Gmail', 'proj.muse.desc': "Meta's AI assistant Muse, connected to my Gmail and Google Calendar, sums up bank promos, loan offers and F1 ads so I can read them once and send them all to the trash.",
                 'proj.wedding.badge': 'Wedding crew', 'proj.wedding.title': 'Yu-Lin & Yu-Wei: Wedding Crew Guide', 'proj.wedding.desc': 'A day-of cheat sheet for the helpers at the 1 Jan 2027 reception at Yide Western House: timeline, venue sketch, and who handles the card basket and the photo album.',
