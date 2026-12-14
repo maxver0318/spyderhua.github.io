@@ -295,6 +295,8 @@
                 </g>
             </svg>
             <ol id="voiceSteps" class="anim-list grid grid-cols-2 md:grid-cols-4 gap-3"></ol>
+            <p class="mt-6 mb-3 text-sm font-bold text-amber-700 dark:text-amber-300" data-i18n="voice.demo">Typeless 實際做了什麼：去掉贅字，整理成通順的句子</p>
+            <div id="voiceSpeech"></div>
         </div>
 
         <!-- Device map -->
@@ -502,12 +504,34 @@
         </div>
     </section>
 
+    <!-- Workshop (steps and prompts shared with the slides via workshop.js) -->
+    <section id="workshop" class="border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-14">
+            <h2 class="text-2xl md:text-3xl font-bold mb-3 flex items-center">
+                <span class="w-8 h-1 bg-emerald-500 inline-block mr-4"></span>
+                <span data-i18n="ws.title">換你動手做：30 分鐘，用說的做出一個網站</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-6" data-i18n="ws.sub">技術分享會的 workshop。不用會寫程式：從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。第 4 步請用說的，不要打字。</p>
+            <div class="p-5 mb-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                <p class="font-bold mb-3" data-i18n="ws.prep">開始前準備好：</p>
+                <ul id="wsPrep" class="flex flex-wrap gap-2 text-sm"></ul>
+            </div>
+            <div id="wsTimeline" class="mb-8"></div>
+            <div id="wsSteps" class="grid md:grid-cols-2 gap-5"></div>
+            <h3 class="text-xl md:text-2xl font-bold mt-12 mb-2" data-i18n="ws.promptsTitle">照著說的提示詞</h3>
+            <p class="text-slate-600 dark:text-slate-400 mb-6"><span data-i18n="ws.promptsSub">按 Typeless 用說的講給 Claude；也可以複製後改掉</span> <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-semibold" data-i18n="ws.placeholder">〔方括號〕</span> <span data-i18n="ws.promptsSub2">裡的內容再貼上。</span></p>
+            <div id="wsPrompts" class="grid md:grid-cols-2 gap-6"></div>
+            <p class="mt-8 text-sm text-slate-500 dark:text-slate-400"><span data-i18n="ws.slides">現場簡報版：</span> <a href="dev_flow_talk.html" class="font-semibold text-blue-500 hover:underline" data-i18n="ws.slidesLink">技術分享簡報 ↗</a></p>
+        </div>
+    </section>
+
     <footer class="py-10 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500 text-sm">
         <p>© <span id="year"></span> Joe Huang. Built for GitHub Pages.</p>
     </footer>
 
     <script src="prompt-ui.js"></script>
     <script src="prompts-data.js"></script>
+    <script src="workshop.js"></script>
     <script>
         document.getElementById('year').innerText = new Date().getFullYear();
 
@@ -553,6 +577,10 @@
                 'history.title': '改版紀錄', 'history.sub': '最近 6 個用這個流程合併的 PR，點擊可以在 GitHub 看到完整的說明與截圖。',
                 'prompts.title': '我給 Max 的提示詞', 'prompts.sub': '每次請 Max 做事時實際打的那段話，附上做出來的成果。想做類似的東西，可以直接複製來改。',
                 'prompts.placeholder': '〔方括號〕', 'prompts.note': '裡的內容是為了保護隱私替換掉的個資、網址或金鑰，使用時換成你自己的。',
+                'voice.demo': 'Typeless 實際做了什麼：去掉贅字，整理成通順的句子',
+                'ws.title': '換你動手做：30 分鐘，用說的做出一個網站', 'ws.sub': '技術分享會的 workshop。不用會寫程式：從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。第 4 步請用說的，不要打字。',
+                'ws.prep': '開始前準備好：', 'ws.promptsTitle': '照著說的提示詞', 'ws.promptsSub': '按 Typeless 用說的講給 Claude；也可以複製後改掉', 'ws.placeholder': '〔方括號〕', 'ws.promptsSub2': '裡的內容再貼上。',
+                'ws.slides': '現場簡報版：', 'ws.slidesLink': '技術分享簡報 ↗',
                 'prompts.why': '為什麼這樣寫', 'prompts.result': '成果', 'prompts.pr': 'PR'
             },
             en: {
@@ -596,6 +624,10 @@
                 'history.title': 'Change history', 'history.sub': 'The latest 6 PRs merged with this workflow. Open one to see its full notes and screenshots on GitHub.',
                 'prompts.title': 'The prompts I give Max', 'prompts.sub': 'The exact messages I typed when asking Max for something, with what came out of them. Copy one and adapt it to build something similar. Prompts are shown as written, in Traditional Chinese.',
                 'prompts.placeholder': '〔brackets〕', 'prompts.note': 'mark personal data, URLs or keys replaced for privacy. Swap in your own when you use them.',
+                'voice.demo': 'What Typeless actually does: drops the filler words and cleans up the sentence',
+                'ws.title': 'Your turn: build a website in 30 minutes, by talking', 'ws.sub': 'The workshop from my tech talk. No coding needed: start by signing up for GitHub, follow 6 steps, and finish by opening a URL of your own. Say step 4 out loud instead of typing it.',
+                'ws.prep': 'Have these ready:', 'ws.promptsTitle': 'Prompts to say', 'ws.promptsSub': 'Say them to Claude with Typeless, or copy one, replace the', 'ws.placeholder': '〔brackets〕', 'ws.promptsSub2': 'and paste it.',
+                'ws.slides': 'Live slide version:', 'ws.slidesLink': 'Tech talk slides ↗',
                 'prompts.why': 'Why it works', 'prompts.result': 'Result', 'prompts.pr': 'PR'
             }
         };
@@ -1018,6 +1050,18 @@
             renderPrFormat(lang);
             renderHistory(lang);
             renderPrompts(lang, t);
+            renderWorkshop(lang);
+        }
+        // Workshop: content comes from workshop.js, shared with the slides.
+        let wsStep = 0, speechStep = 0;
+        function renderWorkshop(lang) {
+            document.getElementById('voiceSpeech').replaceChildren(workshopSpeech(lang));
+            workshopSpeechStep(document.querySelector('#voiceSpeech .ws-speech'), speechStep);
+            document.getElementById('wsPrep').replaceChildren(...WORKSHOP.prep.map(item => el('li', 'px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 font-semibold', `${item.icon} ${item[lang]}`)));
+            document.getElementById('wsTimeline').replaceChildren(workshopTimeline(lang));
+            workshopTimelineStep(document.querySelector('#wsTimeline svg'), wsStep, true);
+            document.getElementById('wsSteps').replaceChildren(...WORKSHOP.steps.map((_, i) => workshopStepCard(i, lang)));
+            document.getElementById('wsPrompts').replaceChildren(...WORKSHOP.prompts.map(p => workshopPromptCard(p.id, lang)));
         }
 
         document.getElementById('langToggle').addEventListener('click', () => {
@@ -1047,6 +1091,8 @@
         loadHistory();
         autoplay(document.getElementById('voiceStage'), VOICE_STOPS.length, setVoiceStep, 1600);
         autoplay(document.getElementById('race'), RACE.joe.seq.length, setRace, 1300);
+        autoplay(document.getElementById('wsTimeline'), WORKSHOP.steps.length, s => { wsStep = s; workshopTimelineStep(document.querySelector('#wsTimeline svg'), s, s === 0); }, 1400);
+        autoplay(document.getElementById('voiceSpeech'), 3, s => { speechStep = s; workshopSpeechStep(document.querySelector('#voiceSpeech .ws-speech'), s); }, 1800);
     </script>
 </body>
 </html>
