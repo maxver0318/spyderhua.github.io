@@ -85,10 +85,15 @@
         .shot:nth-of-type(4) .flash, .shot:nth-of-type(4) .tick { animation-delay: 1.5s; }
         @keyframes flash { 0% { opacity: 0.9; } 12% { opacity: 0; } 100% { opacity: 0; } }
         @keyframes tick { 0%, 8% { opacity: 0; transform: scale(0.3); } 16%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+        /* Page navigator on the right edge: hover (or tap the page counter) to jump to any slide */
+        #pageNav .pn-panel { opacity: 0; transform: translateX(12px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+        #pageNav:hover .pn-panel, #pageNav:focus-within .pn-panel, #pageNav.open .pn-panel { opacity: 1; transform: none; pointer-events: auto; }
+        /* Long prompts scroll inside their box so the slide itself does not need to scroll */
+        .slide .prompt-block pre { max-height: 32vh; overflow-y: auto; }
         .kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border-radius: 0.35rem; border: 1px solid #cbd5e1; border-bottom-width: 2px; font-size: 0.75rem; line-height: 1.4; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
         .dark .kbd { border-color: #475569; }
         @media (prefers-reduced-motion: reduce) {
-            .slide, [data-f], .mover, .spark, .gate-bar, .git-line, .is-on-list > *, .lk { transition: none !important; }
+            .slide, [data-f], .mover, .spark, .gate-bar, .git-line, .is-on-list > *, .lk, #pageNav .pn-panel { transition: none !important; }
             .walk, .fzone.on .hop, .pop, .vwave, .git-dot.shown, #gitPr, .lk.on, .shuttle, .shot .flash, .shot .tick { animation: none !important; }
             .shuttle { transform: translate(180px, 92px); }
             .shot .tick { opacity: 1; transform: none; }
@@ -130,9 +135,10 @@
                 <p class="mt-5 text-lg md:text-2xl text-slate-600 dark:text-slate-400 max-w-3xl" data-i18n="cover.sub">從一句話到網站上線：我用說的提需求，Max 寫程式、截圖、開 PR，我在手機上按 Merge。</p>
                 <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm md:text-base font-semibold">
                     <span class="px-4 py-1.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 ring-2 ring-amber-300 dark:ring-amber-700" data-i18n="cover.chipSay">🎙️ 重點：用說的，不用打字</span>
+                    <span class="px-4 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 ring-2 ring-amber-200 dark:ring-amber-800" data-i18n="cover.chipIdea">💡 會做網站不稀奇，想法才是亮點</span>
                     <span class="px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300" data-i18n="cover.chipWs">🛠️ 最後有 workshop：換你說出一個網站</span>
                 </div>
-                <svg class="w-full max-w-lg mt-6" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joe 和 Max" font-family="Inter, 'Noto Sans TC', sans-serif">
+                <svg class="w-full max-w-lg mt-6" style="max-height: 24svh" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joe 和 Max" font-family="Inter, 'Noto Sans TC', sans-serif">
                     <path d="M100 108 H262" stroke="#c7d2fe" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
                     <g class="fzone on" transform="translate(60 92)"><g class="hop" data-art="joe"></g>
                         <text y="46" text-anchor="middle" font-size="14" font-weight="700" class="fill-amber-700 dark:fill-amber-300">Joe</text></g>
@@ -160,7 +166,7 @@
                     <li><button data-go="s-flow" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">04</span><span class="font-bold text-lg" data-i18n="agenda.a4">一次改版的完整流程</span></button></li>
                     <li><button data-go="s-quality" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">05</span><span class="font-bold text-lg" data-i18n="agenda.a5">品質怎麼顧</span></button></li>
                     <li><button data-go="s-lessons" class="w-full text-left p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-indigo-500 font-bold mr-2">06</span><span class="font-bold text-lg" data-i18n="agenda.a6">踩過的坑</span></button></li>
-                    <li class="sm:col-span-2"><button data-go="s-ws" class="w-full text-left p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-emerald-600 dark:text-emerald-300 font-bold mr-2">07</span><span class="font-bold text-lg" data-i18n="agenda.a7">Workshop：換你用說的做出一個網站</span></button></li>
+                    <li class="sm:col-span-2"><button data-go="s-ws" class="w-full text-left p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-200 dark:border-emerald-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"><span class="text-emerald-600 dark:text-emerald-300 font-bold mr-2">07</span><span class="font-bold text-lg" data-i18n="agenda.a7">Workshop：換你用說的做出一個網站</span><span class="ml-2 text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 align-middle" data-i18n="agenda.idea">💡 重點：想法才是亮點</span></button></li>
                 </ol>
             </div>
         </section>
@@ -235,7 +241,7 @@
                 <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-2">02 · <span data-i18n="agenda.a2">分工與工具</span></p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="tools.title">工作在哪些裝置之間流動</h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-4" data-i18n="tools.sub">我不用坐在電腦前：提需求、審查、上線，都在手機上完成。</p>
-                <svg id="toolsStage" class="w-full max-w-3xl mx-auto block" style="max-height: calc(100svh - 21rem); min-height: 200px" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="裝置關係動畫" font-family="Inter, 'Noto Sans TC', sans-serif">
+                <svg id="toolsStage" class="w-full max-w-3xl mx-auto block" style="max-height: calc(100svh - 21rem)" viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="裝置關係動畫" font-family="Inter, 'Noto Sans TC', sans-serif">
                     <rect x="150" y="10" width="340" height="132" rx="28" fill="none" stroke-width="2" stroke-dasharray="6 6" class="stroke-slate-300 dark:stroke-slate-600"/>
                     <text x="174" y="38" font-size="14" font-weight="700" class="fill-sky-600 dark:fill-sky-300" data-i18n="tools.cloud">☁️ 雲端</text>
                     <g fill="none" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round">
@@ -521,7 +527,7 @@
                 <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-2">04 · <span data-i18n="agenda.a4">一次改版的完整流程</span></p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="race.title">同一個修改，兩條路</h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="race.sub">兩張需求單同時出發：Max 的網站直接走到終點；我的網站要等我審查、按下 Merge，閘門才會打開。</p>
-                <svg id="race" class="w-full max-w-3xl mx-auto block" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="兩個網站上線流程動畫" font-family="Inter, 'Noto Sans TC', sans-serif">
+                <svg id="race" class="w-full max-w-3xl mx-auto block" style="max-height: 34svh" viewBox="0 0 420 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="兩個網站上線流程動畫" font-family="Inter, 'Noto Sans TC', sans-serif">
                     <g font-size="13" font-weight="700">
                         <text x="6" y="74" class="fill-amber-600 dark:fill-amber-300" data-i18n="sites.joeTag">我的網站</text>
                         <text x="6" y="144" class="fill-indigo-600 dark:fill-indigo-300" data-i18n="sites.maxTag">Max 的網站</text>
@@ -566,9 +572,9 @@
             <div class="slide-inner">
                 <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-2">05 · <span data-i18n="agenda.a5">品質怎麼顧</span></p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="q.title">每次改版都有前後截圖</h2>
-                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="q.sub">我在手機上審查，看不到程式碼也沒關係：PR 裡的截圖就是證據。</p>
+                <p class="text-slate-600 dark:text-slate-400 mb-4 max-w-3xl" data-i18n="q.sub">我在手機上審查，看不到程式碼也沒關係：PR 裡的截圖就是證據。</p>
                 <div class="grid md:grid-cols-2 gap-6 items-center">
-                    <svg class="w-full max-w-md mx-auto" viewBox="0 0 320 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四種截圖組合" font-family="Inter, 'Noto Sans TC', sans-serif">
+                    <svg class="w-full max-w-md mx-auto" style="max-height: 40svh" viewBox="0 0 320 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四種截圖組合" font-family="Inter, 'Noto Sans TC', sans-serif">
                         <g class="shot" transform="translate(10 10)">
                             <rect width="140" height="90" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="10" y="12" width="70" height="8" rx="4" fill="#cbd5e1"/><rect x="10" y="28" width="120" height="6" rx="3" fill="#e2e8f0"/><rect x="10" y="40" width="100" height="6" rx="3" fill="#e2e8f0"/><rect x="10" y="56" width="56" height="24" rx="4" fill="#dbeafe"/><rect x="74" y="56" width="56" height="24" rx="4" fill="#dbeafe"/>
                             <rect class="flash" width="140" height="90" rx="8" fill="#fff"/>
@@ -662,6 +668,21 @@
             </div>
         </section>
 
+        <!-- Key point: the idea is what stands out -->
+        <section class="slide" id="s-idea" data-steps="2">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-amber-500 mb-2" data-i18n="idea.kicker">07 · 動手之前，最重要的一件事</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-3" id="ideaTitle"></h2>
+                <p class="md:text-lg text-slate-600 dark:text-slate-400 mb-5 max-w-3xl" id="ideaSub"></p>
+                <svg id="ideaStage" data-step="0" class="w-full max-w-3xl mx-auto block" style="max-height: 24svh" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="想法讓網站與眾不同" font-family="Inter, 'Noto Sans TC', sans-serif"></svg>
+                <p data-f="1" class="mt-4 text-center md:text-lg font-semibold text-emerald-700 dark:text-emerald-300" id="ideaTakeaway"></p>
+                <div data-f="2" class="mt-5">
+                    <p class="mb-3 text-sm font-bold text-slate-500 dark:text-slate-400" id="ideaExamplesTitle"></p>
+                    <div id="ideaExamples"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Workshop -->
         <section class="slide" id="s-ws" data-steps="0" data-auto="ws">
             <div class="slide-inner">
@@ -742,16 +763,27 @@
         </section>
     </main>
 
+    <!-- Page navigator: a dot per slide on the right edge; hover to see titles and jump -->
+    <nav id="pageNav" class="fixed right-0 top-16 bottom-[4.5rem] z-40 flex items-center pointer-events-none" aria-label="Slides">
+        <div class="pn-panel w-72 max-h-full overflow-y-auto rounded-2xl bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-xl border border-slate-200 dark:border-slate-700 p-2">
+            <p class="px-3 pt-1 pb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400" data-i18n="nav.pages">跳到第幾頁</p>
+            <ol id="pageList" class="space-y-0.5 text-sm"></ol>
+        </div>
+        <ol id="pageDots" class="hidden md:flex pointer-events-auto flex-col gap-1.5 py-3 px-2 rounded-l-xl bg-white/70 dark:bg-slate-800/70 border border-r-0 border-slate-200 dark:border-slate-700 cursor-pointer"></ol>
+    </nav>
+
     <!-- Controls -->
     <footer class="shrink-0 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
         <div class="h-1 bg-slate-200 dark:bg-slate-800"><div id="progress" class="h-1 bg-indigo-500 transition-all duration-500" style="width: 0"></div></div>
         <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-            <button id="prevBtn" class="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors">← <span data-i18n="ctl.prev">上一步</span></button>
-            <div class="flex flex-col items-center min-w-0">
+            <button id="counterBtn" class="flex flex-col items-start min-w-0 px-3 py-1 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-controls="pageNav">
                 <span id="counter" class="text-sm font-bold tabular-nums"></span>
                 <span id="stepDots" class="flex gap-1 mt-1 h-1.5"></span>
+            </button>
+            <div class="flex items-center gap-2">
+                <button id="prevBtn" class="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors">← <span data-i18n="ctl.prev">上一步</span></button>
+                <button id="nextBtn" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 disabled:opacity-30 transition-colors"><span data-i18n="ctl.next">下一步</span> →</button>
             </div>
-            <button id="nextBtn" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 disabled:opacity-30 transition-colors"><span data-i18n="ctl.next">下一步</span> →</button>
         </div>
     </footer>
 </div>
@@ -822,6 +854,8 @@
                 'ws.sayTip': '💡 說錯沒關係，Typeless 會去掉「嗯、那個」；說完覺得哪裡不對，再補一句「剛剛那個改成…」就好。',
                 'ws.shipTitle': '放上 GitHub，打開你的網站', 'ws.shipSub': '上傳之後等一兩分鐘，你的網址就能分享給大家了。', 'ws.yourname': '你的帳號',
                 'end.ws': 'Workshop', 'end.wsTitle': '步驟與提示詞',
+                'cover.chipIdea': '💡 會做網站不稀奇，想法才是亮點', 'agenda.idea': '💡 重點：想法才是亮點', 'idea.kicker': '07 · 動手之前，最重要的一件事',
+                'idea.same': '大家都做得出來的網站', 'idea.yours': '有你的想法', 'nav.pages': '跳到第幾頁', 'nav.open': '頁面列表',
                 'end.title': '謝謝大家！', 'end.sub': '我負責想清楚要什麼、看過再上線；其餘的，交給 Max。', 'end.more': '完整文字版', 'end.moreTitle': 'AI 協作開發流程'
             },
             en: {
@@ -886,6 +920,8 @@
                 'ws.sayTip': '💡 Mistakes are fine: Typeless drops the "um"s, and if something comes out wrong, just add "actually, change that to…".',
                 'ws.shipTitle': 'Put it on GitHub and open your site', 'ws.shipSub': 'A minute or two after uploading, your URL is ready to share.', 'ws.yourname': 'yourname',
                 'end.ws': 'Workshop', 'end.wsTitle': 'Steps and prompts',
+                'cover.chipIdea': "💡 Building a site isn't special; the idea is", 'agenda.idea': '💡 Key point: the idea stands out', 'idea.kicker': '07 · Before you build: the one thing that matters',
+                'idea.same': 'Sites anyone can make', 'idea.yours': 'With your idea', 'nav.pages': 'Jump to slide', 'nav.open': 'Slide list',
                 'end.title': 'Thank you!', 'end.sub': 'I work out what I want and check it before it ships; Max handles the rest.', 'end.more': 'Full write-up', 'end.moreTitle': 'AI-Assisted Workflow'
             }
         };
@@ -1054,6 +1090,14 @@
             's-say'(s) {
                 workshopSpeechStep(document.querySelector('#saySpeech .ws-speech'), Math.min(s, 2));
             },
+            's-idea'(s) {
+                document.getElementById('ideaStage').dataset.step = s;
+                document.querySelectorAll('#ideaStage .idea-plain').forEach(g => g.style.opacity = s >= 1 ? '0.35' : '1');
+                const star = document.getElementById('ideaStar');
+                star.style.opacity = s >= 1 ? '1' : '0';
+                star.style.transform = s >= 1 ? 'translate(300px, 70px) scale(1)' : 'translate(300px, 70px) scale(0.6)';
+                document.querySelectorAll('#ideaStage .idea-label').forEach(t => t.style.opacity = t.dataset.at === (s >= 1 ? 'yours' : 'same') ? '1' : '0');
+            },
             's-ws-say'(s) {
                 [...document.getElementById('wsPoints').children].forEach((li, i) => li.classList.toggle('f-on', s >= 1));
             },
@@ -1139,13 +1183,23 @@
                 li.appendChild(body);
                 return li;
             }));
+            // Key point: the idea is what stands out (text and examples shared via workshop.js)
+            const idea = WORKSHOP.idea[lang];
+            const ideaTitle = document.getElementById('ideaTitle');
+            ideaTitle.replaceChildren(document.createTextNode('💡 ' + idea.title[0]), el('span', 'text-amber-500', idea.title[1]), document.createTextNode(idea.title[2]));
+            document.getElementById('ideaSub').textContent = idea.sub;
+            document.getElementById('ideaTakeaway').textContent = idea.takeaway;
+            document.getElementById('ideaExamplesTitle').textContent = idea.examplesTitle;
+            document.getElementById('ideaExamples').replaceChildren(workshopIdeaExamples(lang));
+            document.getElementById('ideaStage').innerHTML = ideaStageSVG(t);
             // Workshop (shared with site_design.html#workshop via workshop.js)
             document.getElementById('saySpeech').replaceChildren(workshopSpeech(lang));
             document.getElementById('wsTimeline').replaceChildren(workshopTimeline(lang));
             document.getElementById('wsPrep').replaceChildren(...WORKSHOP.prep.map(item => el('li', 'px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 font-semibold', `${item.icon} ${item[lang]}`)));
             document.getElementById('wsGithub').replaceChildren(...[0, 1, 2].map(i => { const c = workshopStepCard(i, lang, { compact: true }); c.dataset.f = i + 1; return c; }));
             document.getElementById('wsPoints').replaceChildren(...WORKSHOP.points[lang].map((text, i) => {
-                const li = el('li', 'flex items-center p-3 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/60 md:text-lg font-semibold');
+                const isIdea = i === WORKSHOP.points.idea;
+                const li = el('li', 'flex items-center p-3 rounded-xl md:text-lg font-semibold ' + (isIdea ? 'bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-400 dark:border-amber-600' : 'bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/60'));
                 li.dataset.f = '';
                 li.style.transitionDelay = `${i * 0.12}s`;
                 li.append(el('span', 'w-7 h-7 rounded-full bg-amber-500 text-white text-sm font-bold flex items-center justify-center mr-3 shrink-0', String(i + 1)), el('span', '', text));
@@ -1175,6 +1229,28 @@
             document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t[node.getAttribute('data-i18n')]; });
             document.getElementById('langToggle').textContent = lang === 'zh' ? 'EN' : '中文';
             renderLists();
+            renderPageNav();
+        }
+
+        // Seven look-alike template sites; on step 1 the middle one becomes "yours", with a light bulb and sparkles.
+        function ideaStageSVG(t) {
+            const site = (x, y) => `<g class="idea-plain" style="transition: opacity 0.5s ease" transform="translate(${x} ${y})">
+                <rect width="70" height="50" rx="6" class="fill-white dark:fill-slate-700 stroke-slate-300 dark:stroke-slate-500" stroke-width="1.5"/>
+                <rect x="8" y="9" width="34" height="5" rx="2.5" class="fill-slate-300 dark:fill-slate-500"/>
+                <rect x="8" y="20" width="54" height="4" rx="2" class="fill-slate-200 dark:fill-slate-600"/>
+                <rect x="8" y="29" width="44" height="4" rx="2" class="fill-slate-200 dark:fill-slate-600"/>
+                <rect x="8" y="38" width="24" height="6" rx="3" class="fill-slate-200 dark:fill-slate-600"/></g>`;
+            const xs = [20, 100, 180, 350, 430, 510];
+            return xs.map((x, i) => site(x, i % 2 ? 30 : 70)).join('') + site(265, 45) + `
+                <g id="ideaStar" style="opacity: 0; transform: translate(300px, 70px) scale(0.6); transform-box: fill-box; transition: opacity 0.5s ease, transform 0.6s cubic-bezier(.2,1.6,.4,1)">
+                    <rect x="-55" y="-40" width="110" height="80" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="3"/>
+                    <rect x="-55" y="-40" width="110" height="18" rx="10" fill="#fde68a"/>
+                    <text x="0" y="12" text-anchor="middle" font-size="26">💡</text>
+                    <rect x="-34" y="20" width="68" height="8" rx="4" fill="#10b981"/>
+                    <text x="-70" y="-30" font-size="18">✨</text><text x="56" y="-36" font-size="16">✨</text><text x="58" y="34" font-size="14">✨</text>
+                </g>
+                <text class="idea-label fill-slate-500 dark:fill-slate-400" data-at="same" x="300" y="160" text-anchor="middle" font-size="15" font-weight="700" style="transition: opacity 0.4s ease">${t['idea.same']}</text>
+                <text class="idea-label" data-at="yours" x="300" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#d97706" style="opacity: 0; transition: opacity 0.4s ease">${t['idea.yours']}</text>`;
         }
 
         // ===== Deck navigation =====
@@ -1195,6 +1271,9 @@
             if (HOOKS[sl.id]) HOOKS[sl.id](step, entering);
             if (entering) startAuto(sl.dataset.auto);
             shownSlide = cur;
+            fitSlide(sl);
+            [...document.getElementById('pageList').children].forEach((li, i) => li.firstChild.classList.toggle('pn-on', i === cur));
+            [...document.getElementById('pageDots').children].forEach((d, i) => d.className = 'block w-2 rounded-full transition-all ' + (i === cur ? 'h-4 bg-indigo-500' : 'h-2 bg-slate-300 dark:bg-slate-600'));
             document.getElementById('progress').style.width = `${((cur + (stepsOf(cur) ? step / (stepsOf(cur) + 1) : 0)) / (slides.length - 1)) * 100}%`;
             document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
             const n = stepsOf(cur);
@@ -1203,6 +1282,35 @@
             document.getElementById('prevBtn').disabled = cur === 0 && step === 0;
             document.getElementById('nextBtn').disabled = cur === slides.length - 1 && step === n;
             try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+        }
+        // Desktop: if a slide's content is taller than the screen, shrink it (CSS zoom) instead of scrolling.
+        function fitSlide(sl) {
+            const inner = sl.firstElementChild;
+            inner.style.zoom = '';
+            if (innerWidth < 768) return;
+            let z = 1;
+            while (sl.scrollHeight > sl.clientHeight + 1 && z > 0.62) {
+                z -= 0.04;
+                inner.style.zoom = z.toFixed(2);
+            }
+        }
+        // Page list: titles come from each slide's heading, so they follow the language toggle.
+        function renderPageNav() {
+            const titles = slides.map(sl => (sl.querySelector('h1, h2').textContent || '').replace(/\s+/g, ' ').trim());
+            document.getElementById('pageList').replaceChildren(...titles.map((title, i) => {
+                const li = el('li');
+                const b = el('button', 'w-full flex items-baseline gap-2 text-left px-3 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 [&.pn-on]:bg-indigo-50 [&.pn-on]:text-indigo-700 dark:[&.pn-on]:bg-indigo-900/40 dark:[&.pn-on]:text-indigo-200 [&.pn-on]:font-semibold');
+                b.append(el('span', 'w-6 shrink-0 text-xs font-bold tabular-nums text-slate-400', String(i + 1).padStart(2, '0')), el('span', 'min-w-0 truncate', title));
+                b.addEventListener('click', () => { go(i, 0); document.getElementById('pageNav').classList.remove('open'); });
+                li.appendChild(b);
+                return li;
+            }));
+            document.getElementById('pageDots').replaceChildren(...titles.map((title, i) => {
+                const d = el('li');
+                d.title = `${i + 1}. ${title}`;
+                d.addEventListener('click', () => go(i, 0));
+                return d;
+            }));
         }
         function go(i, s) {
             cur = Math.max(0, Math.min(slides.length - 1, i));
@@ -1221,6 +1329,13 @@
         }
 
         document.getElementById('nextBtn').addEventListener('click', next);
+        const pageNav = document.getElementById('pageNav');
+        document.getElementById('counterBtn').addEventListener('click', e => { e.stopPropagation(); pageNav.classList.toggle('open'); });
+        pageNav.querySelector('.pn-panel').addEventListener('click', e => e.stopPropagation());
+        document.addEventListener('click', () => pageNav.classList.remove('open'));
+        let fitTimer = null;
+        window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitSlide(slides[cur]), 150); });
+        if (document.fonts) document.fonts.ready.then(() => fitSlide(slides[cur]));
         document.getElementById('prevBtn').addEventListener('click', prev);
         document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(slides.findIndex(s => s.id === b.dataset.go), 0)));
         document.addEventListener('keydown', e => {
@@ -1233,6 +1348,7 @@
             else if (e.key === 'Home') go(0, 0);
             else if (e.key === 'End') go(slides.length - 1, stepsOf(slides.length - 1));
             else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+            else if (e.key === 'Escape') pageNav.classList.remove('open');
         });
         // Swipe left / right on touch screens
         let touch = null;
