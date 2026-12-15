@@ -15,8 +15,8 @@ const WORKSHOP = {
             en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
         { icon: '🌐', min: 2, zh: ['開啟 GitHub Pages', '告訴 GitHub 要把哪個分支發佈成網站。', ['repo 頁面 → Settings → Pages', 'Source 選 Deploy from a branch', 'Branch 選 main、/ (root) → Save']],
             en: ['Turn on GitHub Pages', 'Tell GitHub which branch to publish as a website.', ['In the repo: Settings → Pages', 'Source: Deploy from a branch', 'Branch: main, / (root) → Save']], short: { zh: 'Pages', en: 'Pages' } },
-        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（claude.ai 網頁或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸', 'Claude 會做出一個 index.html，不滿意就再說一次']],
-            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (claude.ai or the mobile app)', 'Cover the five points in "Speak your site" below; no need to read it word for word', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
+        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（claude.ai 網頁或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html，不滿意就再說一次']],
+            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (claude.ai or the mobile app)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
         { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（最簡單）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（進階）：用 Claude Code（claude.ai/code，需要付費方案）連結這個 repo，直接說「幫我推送到 main」']],
             en: ['Put it on GitHub', 'Two ways; pick one.', ['Option A (easiest): in the repo, Add file → Upload files, drop in index.html → Commit changes', 'Option B (advanced): connect the repo to Claude Code (claude.ai/code, paid plan) and just say "push it to main"']], short: { zh: '上傳', en: 'Upload' } },
         { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', '拿到新的 index.html，用同樣的方法再上傳']],
@@ -30,16 +30,31 @@ const WORKSHOP = {
             clean: "I want a website about me with the projects I've done. It should look good on phones too.", rawLabel: '🎙️ What I said', cleanLabel: '✍️ What Typeless wrote' }
     },
     // The five points to cover when speaking your site.
+    // The five points to cover; idea marks the one that makes the site yours.
     points: {
-        zh: ['我是誰', '網站給誰看', '要有哪些區塊', '什麼風格', '手機也要好看'],
-        en: ['Who I am', 'Who it is for', 'Which sections', 'What style', 'Works on phones']
+        zh: ['我是誰', '網站給誰看', '💡 一個只有你想得到的點子', '要有哪些區塊', '什麼風格'],
+        en: ['Who I am', 'Who it is for', '💡 An idea only you would have', 'Which sections', 'What style'],
+        idea: 2
+    },
+    // Key point: anyone can build a site now; the idea is what stands out. Examples are real pages on this site.
+    idea: {
+        zh: { title: ['會做網站不稀奇，', '想法', '才是亮點'], sub: '有了 AI，誰都能在 30 分鐘內做出一個網站。真正讓人記住的，是網站裡只有你想得到的點子。',
+            takeaway: 'AI 負責把網站做出來；你負責想清楚：為什麼要做、給誰看、哪裡和別人不一樣。', examplesTitle: '我網站上的例子：同樣是網頁，亮點都是想法' },
+        en: { title: ["Building a site isn't special anymore. ", 'The idea', ' is what stands out'], sub: 'With AI, anyone can build a website in 30 minutes. What people remember is the idea in it that only you would have.',
+            takeaway: 'AI builds the site; your job is to know why you are making it, who it is for, and what makes it different.', examplesTitle: 'Examples from my site: all just web pages, but the idea is the highlight' },
+        examples: [
+            { icon: '🧩', href: 'joe_puzzle.html', zh: ['拼出 Joe：晶圓拼圖', '自我介紹不是讀履歷，而是讀線索，把我的經歷拼回晶圓上。'], en: ['Piece Together Joe', 'An intro you solve instead of read: put my story back onto a wafer from clues.'] },
+            { icon: '🥢', href: 'dinner.html', zh: ['楠梓今晚吃什麼？', '「晚餐吃什麼」的選擇困難，變成搖一搖的抽籤筒。'], en: ["What's for Dinner in Nanzi?", '"What should we eat?" turned into a fortune-stick tube you shake.'] },
+            { icon: '💒', href: 'wedding.html', zh: ['婚禮工作人員手冊', '給幫忙的朋友一份當天小抄：時間軸、場地圖和分工。'], en: ['Wedding Crew Guide', 'A day-of cheat sheet for friends helping out: timeline, venue map and who does what.'] },
+            { icon: '📰', href: 'https://maxver0318.github.io/ai_news.html', zh: ['AI 早報', '讓 AI 助理每天早上自己找新聞、自己出刊。'], en: ['AI Morning Brief', 'My AI assistant finds the news and publishes an issue by itself every morning.'] }
+        ]
     },
     prompts: [
         { id: 'speak', title: { zh: '說出你的網站', en: 'Speak your site' },
             desc: { zh: '第一次用：照著這五個重點，用說的講給 Claude。〔方括號〕換成你自己的內容。', en: 'First time: say these five points to Claude. Replace the 〔brackets〕 with your own details.' },
             prompt: {
-                zh: '幫我做一個個人網站，只用一個 index.html，可以直接放到 GitHub Pages。\n我是〔你的名字〕，在〔公司或學校〕做〔你的工作或專長〕。\n網站給〔誰〕看，希望他們看完記得〔你最想讓人記住的一件事〕。\n要有這幾個區塊：自我介紹、〔作品或專案〕、聯絡方式。\n風格：〔例如：簡潔、深藍色、有一點可愛〕。\n手機和電腦都要好看，也要有深色模式。\n做好後告訴我怎麼上傳到 GitHub。',
-                en: 'Make me a personal website as a single index.html that I can put straight on GitHub Pages.\nI\'m 〔your name〕, and I do 〔your job or specialty〕 at 〔company or school〕.\nIt\'s for 〔who〕, and I want them to remember 〔the one thing you most want people to remember〕.\nInclude these sections: about me, 〔work or projects〕, and contact.\nStyle: 〔e.g. clean, navy blue, a little playful〕.\nIt should look good on phones and computers, with a dark mode.\nWhen it\'s done, tell me how to upload it to GitHub.'
+                zh: '幫我做一個個人網站，只用一個 index.html，可以直接放到 GitHub Pages。\n我是〔你的名字〕，在〔公司或學校〕做〔你的工作或專長〕。\n網站給〔誰〕看，希望他們看完記得〔你最想讓人記住的一件事〕。\n我想讓它特別的點子是：〔只有你想得到的點子，例如：用遊戲的方式介紹我、把經歷畫成一張地圖〕。\n要有這幾個區塊：自我介紹、〔作品或專案〕、聯絡方式。\n風格：〔例如：簡潔、深藍色、有一點可愛〕。\n手機和電腦都要好看，也要有深色模式。\n做好後告訴我怎麼上傳到 GitHub。',
+                en: 'Make me a personal website as a single index.html that I can put straight on GitHub Pages.\nI\'m 〔your name〕, and I do 〔your job or specialty〕 at 〔company or school〕.\nIt\'s for 〔who〕, and I want them to remember 〔the one thing you most want people to remember〕.\nThe idea that makes it special: 〔an idea only you would have, e.g. introduce me as a game, or draw my career as a map〕.\nInclude these sections: about me, 〔work or projects〕, and contact.\nStyle: 〔e.g. clean, navy blue, a little playful〕.\nIt should look good on phones and computers, with a dark mode.\nWhen it\'s done, tell me how to upload it to GitHub.'
             } },
         { id: 'change', title: { zh: '修改網站', en: 'Change your site' },
             desc: { zh: '上線之後：說出想改的地方，拿到新版再上傳。', en: "Once it's live: say what to change, then upload the new version." },
@@ -156,4 +171,28 @@ function workshopSpeechStep(node, s) {
     arrow.classList.toggle('text-indigo-500', s >= 1);
     arrow.classList.toggle('text-slate-400', s < 1);
     node.querySelector('.ws-clean').classList.toggle('opacity-0', s < 2);
+}
+
+// Example cards for the "the idea is what stands out" key point.
+function workshopIdeaExamples(lang) {
+    const grid = wsEl('div', 'grid sm:grid-cols-2 lg:grid-cols-4 gap-3');
+    WORKSHOP.idea.examples.forEach(item => {
+        const a = wsEl('a', 'block p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all');
+        a.href = item.href;
+        if (/^https?:/.test(item.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+        a.append(wsEl('p', 'font-bold', `${item.icon} ${item[lang][0]}`), wsEl('p', 'text-sm text-slate-600 dark:text-slate-400 mt-1 leading-snug', item[lang][1]));
+        grid.appendChild(a);
+    });
+    return grid;
+}
+// The key-point callout as a block (used on the web page).
+function workshopIdeaBlock(lang) {
+    const t = WORKSHOP.idea[lang];
+    const box = wsEl('div', 'p-6 rounded-2xl bg-gradient-to-br from-amber-50 to-emerald-50 dark:from-amber-900/10 dark:to-emerald-900/20 border-2 border-amber-200 dark:border-amber-800');
+    const h = wsEl('h3', 'text-xl md:text-2xl font-bold');
+    h.append(document.createTextNode('💡 ' + t.title[0]), wsEl('span', 'text-amber-500', t.title[1]), document.createTextNode(t.title[2]));
+    box.append(h, wsEl('p', 'text-slate-600 dark:text-slate-400 mt-2', t.sub),
+        wsEl('p', 'mt-3 font-semibold text-emerald-700 dark:text-emerald-300', t.takeaway),
+        wsEl('p', 'mt-5 mb-3 text-sm font-bold text-slate-500 dark:text-slate-400', t.examplesTitle), workshopIdeaExamples(lang));
+    return box;
 }

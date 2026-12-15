@@ -105,6 +105,7 @@
             <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300" data-i18n="hero.chip1">用說的提出需求</span>
             <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="hero.chip2">每次改版都有前後截圖</span>
             <span class="px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300" data-i18n="hero.chip3">桌機／手機 × 淺色／深色</span>
+            <a href="#workshop" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:underline" data-i18n="hero.chip4">💡 想法才是亮點：換你動手做</a>
         </div>
     </header>
 
@@ -512,6 +513,7 @@
                 <span data-i18n="ws.title">換你動手做：30 分鐘，用說的做出一個網站</span>
             </h2>
             <p class="text-slate-600 dark:text-slate-400 mb-6" data-i18n="ws.sub">技術分享會的 workshop。不用會寫程式：從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。第 4 步請用說的，不要打字。</p>
+            <div id="wsIdea" class="mb-8"></div>
             <div class="p-5 mb-8 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
                 <p class="font-bold mb-3" data-i18n="ws.prep">開始前準備好：</p>
                 <ul id="wsPrep" class="flex flex-wrap gap-2 text-sm"></ul>
@@ -541,7 +543,7 @@
                 'hero.kicker': 'AI 協作開發流程',
                 'hero.title': '我如何和 AI 一起打造這個網站',
                 'hero.sub': '這個網站的每一次改版，都是我和 AI 助理 Max 透過對話完成的。我決定方向、提供內容、審查成果；Max 負責實作、驗證，並整理成可以審查的 PR。',
-                'hero.chip1': '用說的提出需求', 'hero.chip2': '每次改版都有前後截圖', 'hero.chip3': '桌機／手機 × 淺色／深色',
+                'hero.chip4': '💡 想法才是亮點：換你動手做', 'hero.chip1': '用說的提出需求', 'hero.chip2': '每次改版都有前後截圖', 'hero.chip3': '桌機／手機 × 淺色／深色',
                 'roles.title': '誰負責什麼', 'roles.joe': '我（Joe）', 'roles.claude': 'Max（AI 助理）',
                 'roles.joeItems': ['提出想改的地方，說明原因', '提供真實內容：經歷、專案、介紹文字', '回答 Max 提出的待確認問題', '審查 PR 的截圖與說明，決定是否上線'],
                 'roles.claudeItems': ['讀取現有網站與程式碼，掌握現況', '規劃修改方式，主動提出不清楚的地方', '撰寫 HTML／Tailwind／JavaScript，中英文同步修改', '自動檢查、截圖，整理成固定格式的 PR'],
@@ -588,7 +590,7 @@
                 'hero.kicker': 'AI-Assisted Workflow',
                 'hero.title': 'How I build this site together with AI',
                 'hero.sub': 'Every change to this site is made through a conversation with my AI assistant Max. I set the direction, provide the content and review the result; Max implements, verifies, and packages each change as a reviewable PR.',
-                'hero.chip1': 'Requests made by voice', 'hero.chip2': 'Before/after screenshots for every change', 'hero.chip3': 'Desktop / mobile × light / dark',
+                'hero.chip4': '💡 The idea is what stands out: try it yourself', 'hero.chip1': 'Requests made by voice', 'hero.chip2': 'Before/after screenshots for every change', 'hero.chip3': 'Desktop / mobile × light / dark',
                 'roles.title': 'Who does what', 'roles.joe': 'Me (Joe)', 'roles.claude': 'Max (AI assistant)',
                 'roles.joeItems': ['Say what I want changed, and why', 'Provide the real content: experience, projects, intro text', "Answer Max's open questions", 'Review the PR screenshots and notes, and decide what ships'],
                 'roles.claudeItems': ['Read the current site and code to understand where things stand', 'Plan the change and raise anything unclear', 'Write the HTML / Tailwind / JavaScript, keeping Chinese and English in sync', 'Run checks, take screenshots, and write the PR in a fixed format'],
@@ -1057,6 +1059,7 @@
         function renderWorkshop(lang) {
             document.getElementById('voiceSpeech').replaceChildren(workshopSpeech(lang));
             workshopSpeechStep(document.querySelector('#voiceSpeech .ws-speech'), speechStep);
+            document.getElementById('wsIdea').replaceChildren(workshopIdeaBlock(lang));
             document.getElementById('wsPrep').replaceChildren(...WORKSHOP.prep.map(item => el('li', 'px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 font-semibold', `${item.icon} ${item[lang]}`)));
             document.getElementById('wsTimeline').replaceChildren(workshopTimeline(lang));
             workshopTimelineStep(document.querySelector('#wsTimeline svg'), wsStep, true);
