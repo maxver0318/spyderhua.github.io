@@ -16,7 +16,7 @@ const WORKSHOP = {
     prep: [
         { icon: '💻', zh: '一台電腦（Mac 或 Windows）', en: 'A computer (Mac or Windows)' },
         { icon: '✉️', zh: '一個 Email', en: 'An email address' },
-        { icon: '🤖', zh: 'Claude 帳號（免費版可手動上傳；付費方案能讓 Claude 幫你推送）', en: 'A Claude account (free: upload by hand; paid: Claude can push for you)' },
+        { icon: '🤖', zh: 'Claude 帳號（免費版可手動上傳；付費方案能讓 Claude 幫你開 PR）', en: 'A Claude account (free: upload by hand; paid: Claude can open PRs for you)' },
         { icon: '🎙️', zh: 'Typeless（或手機內建的語音輸入）', en: "Typeless (or your phone's built-in voice typing)" }
     ],
     steps: [
@@ -24,14 +24,14 @@ const WORKSHOP = {
             en: ['Create a GitHub account', 'GitHub stores your site files and turns them into a website for free.', ['Sign up at github.com/signup with your email and verify it', 'Your username becomes part of the URL: joe → joe.github.io', 'Pick something short, lowercase and easy to remember']], short: { zh: '帳號', en: 'Account' } },
         { icon: '📁', min: 3, zh: ['建立網站的 repo', 'repo 就是一個專案資料夾，名稱要一字不差。', ['右上角「＋」→ New repository', 'Repository name 填：你的帳號.github.io', '選 Public，勾選 Add a README file → Create repository']],
             en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
-        { icon: '🧰', min: 10, zh: ['安裝工具並登入', '裝好這三個工具、登入 GitHub，Claude 就能幫你把網站推送上去。只做一次就好。', WORKSHOP_TOOLS.map(tool => tool.zh.join('：'))],
-            en: ['Install the tools and log in', 'With these three tools and a GitHub login, Claude can push your site for you. You only do this once.', WORKSHOP_TOOLS.map(tool => tool.en.join(': '))], short: { zh: '安裝', en: 'Install' } },
-        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（剛裝好的桌面版，或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html，不滿意就再說一次']],
-            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (the desktop app you just installed, or the mobile app)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
-        { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（免費版也能用）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（需要付費方案）：打開 Claude 桌面版的 Code 分頁，選放 index.html 的資料夾，直接說「幫我推送到 你的帳號.github.io 這個 repo 的 main」']],
-            en: ['Put it on GitHub', 'Two ways; pick one.', ['Option A (works on the free plan): in the repo, Add file → Upload files, drop in index.html → Commit changes', 'Option B (paid plan): open the Code tab in the Claude desktop app, pick the folder with index.html and just say "push it to main in my yourname.github.io repo"']], short: { zh: '上傳', en: 'Upload' } },
-        { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', '拿到新的 index.html，用同樣的方法再上傳']],
-            en: ['Open it, then say it again', 'Your site goes live within a minute or two. Want changes? Keep talking.', ['Open https://yourname.github.io', 'Want tweaks? Use "Change your site" below and say it again', 'Upload the new index.html the same way']], short: { zh: '上線', en: 'Live' } }
+        { icon: '🧰', min: 10, zh: ['安裝工具並登入', '裝好這三個工具、登入 GitHub，Claude 就能幫你開 PR、更新網站。只做一次就好。', WORKSHOP_TOOLS.map(tool => tool.zh.join('：'))],
+            en: ['Install the tools and log in', 'With these three tools and a GitHub login, Claude can open PRs and update your site for you. You only do this once.', WORKSHOP_TOOLS.map(tool => tool.en.join(': '))], short: { zh: '安裝', en: 'Install' } },
+        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開剛裝好的 Claude 桌面版，切到 Code 分頁（免費版用一般對話）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html 並開 PR，不滿意就再說一次']],
+            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open the Claude desktop app you just installed and switch to the Code tab (on the free plan, use a normal chat)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html and opens a PR; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
+        { icon: '🔍', min: 5, zh: ['審查 PR，放上 GitHub', 'Claude 會開一個 PR，你看過、核可之後才會上線。', ['打開 Claude 給你的 PR 連結，看異動說明和前後截圖', '沒問題就回覆 Claude「核可」，Claude 會 merge；有問題就直接說要改哪裡', '免費版不能開 PR：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes']],
+            en: ['Review the PR and publish', 'Claude opens a PR, and nothing goes live until you approve it.', ['Open the PR link from Claude and check the description and before/after screenshots', 'Looks good? Reply "approved" and Claude merges it. If not, just say what to change', 'No PRs on the free plan: in the repo, Add file → Upload files, drop in index.html → Commit changes']], short: { zh: '審查', en: 'Review' } },
+        { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', 'Claude 會再開一個 PR，一樣審查、核可後上線']],
+            en: ['Open it, then say it again', 'Your site goes live within a minute or two. Want changes? Keep talking.', ['Open https://yourname.github.io', 'Want tweaks? Use "Change your site" below and say it again', 'Claude opens another PR; review and approve it the same way']], short: { zh: '上線', en: 'Live' } }
     ],
     // What I actually say vs. what Typeless writes down (STT that drops filler words).
     speech: {
@@ -62,16 +62,16 @@ const WORKSHOP = {
     },
     prompts: [
         { id: 'speak', title: { zh: '說出你的網站', en: 'Speak your site' },
-            desc: { zh: '第一次用：照著這五個重點，用說的講給 Claude。〔方括號〕換成你自己的內容。', en: 'First time: say these five points to Claude. Replace the 〔brackets〕 with your own details.' },
+            desc: { zh: '第一次用：先填好 GitHub 帳號和 repo，再照著五個重點用說的講給 Claude。〔方括號〕換成你自己的內容。', en: 'First time: fill in your GitHub account and repo, then say the five points to Claude. Replace the 〔brackets〕 with your own details.' },
             prompt: {
-                zh: '幫我做一個個人網站，只用一個 index.html，可以直接放到 GitHub Pages。\n我是〔你的名字〕，在〔公司或學校〕做〔你的工作或專長〕。\n網站給〔誰〕看，希望他們看完記得〔你最想讓人記住的一件事〕。\n我想讓它特別的點子是：〔只有你想得到的點子，例如：用遊戲的方式介紹我、把經歷畫成一張地圖〕。\n要有這幾個區塊：自我介紹、〔作品或專案〕、聯絡方式。\n風格：〔例如：簡潔、深藍色、有一點可愛〕。\n手機和電腦都要好看，也要有深色模式。\n做好後告訴我怎麼上傳到 GitHub。',
-                en: 'Make me a personal website as a single index.html that I can put straight on GitHub Pages.\nI\'m 〔your name〕, and I do 〔your job or specialty〕 at 〔company or school〕.\nIt\'s for 〔who〕, and I want them to remember 〔the one thing you most want people to remember〕.\nThe idea that makes it special: 〔an idea only you would have, e.g. introduce me as a game, or draw my career as a map〕.\nInclude these sections: about me, 〔work or projects〕, and contact.\nStyle: 〔e.g. clean, navy blue, a little playful〕.\nIt should look good on phones and computers, with a dark mode.\nWhen it\'s done, tell me how to upload it to GitHub.'
+                zh: '我的 GitHub 帳號：〔你的帳號〕，請用 GitHub CLI（gh）以這個帳號登入。\n我的 repo：https://github.com/〔你的帳號〕/〔你的帳號〕.github.io\n\n幫我做一個個人網站，只用一個 index.html，可以直接放到 GitHub Pages。\n我是〔你的名字〕，在〔公司或學校〕做〔你的工作或專長〕。\n網站給〔誰〕看，希望他們看完記得〔你最想讓人記住的一件事〕。\n我想讓它特別的點子是：〔只有你想得到的點子，例如：用遊戲的方式介紹我、把經歷畫成一張地圖〕。\n要有這幾個區塊：自我介紹、〔作品或專案〕、聯絡方式。\n風格：〔例如：簡潔、深藍色、有一點可愛〕。\n手機和電腦都要好看，也要有深色模式。\n\n做好後，請直接透過 GitHub CLI 開 PR，不要直接推送到 main。\n把異動的內容寫在 PR 裡，並用截圖或影片讓我看到異動前和異動後的差異（截圖放在另一個 pr-assets 分支，不要合併進網站）。\n把 PR 連結給我審查；我回覆「核可」之後，你再 merge 到我的 repo，並確認網站已經更新。\n\n之後我也會用對話的方式告訴你要修改網站的哪些地方，請用一樣的工作流程幫我修改並部署。請把這套流程做成一個 skill，以後每次都照著做。',
+                en: 'My GitHub account: 〔yourname〕. Use GitHub CLI (gh) logged in as this account.\nMy repo: https://github.com/〔yourname〕/〔yourname〕.github.io\n\nMake me a personal website as a single index.html that I can put straight on GitHub Pages.\nI\'m 〔your name〕, and I do 〔your job or specialty〕 at 〔company or school〕.\nIt\'s for 〔who〕, and I want them to remember 〔the one thing you most want people to remember〕.\nThe idea that makes it special: 〔an idea only you would have, e.g. introduce me as a game, or draw my career as a map〕.\nInclude these sections: about me, 〔work or projects〕, and contact.\nStyle: 〔e.g. clean, navy blue, a little playful〕.\nIt should look good on phones and computers, with a dark mode.\n\nWhen it\'s done, open a PR with GitHub CLI; don\'t push straight to main.\nDescribe the changes in the PR, with screenshots or a video showing before and after (keep the screenshots on a separate pr-assets branch, not merged into the site).\nSend me the PR link to review. Once I reply "approved", merge it into my repo and check that the site has updated.\n\nLater I\'ll tell you in chat what to change on the site; use the same workflow to make each change and deploy it. Turn this workflow into a skill and follow it every time.'
             } },
         { id: 'change', title: { zh: '修改網站', en: 'Change your site' },
-            desc: { zh: '上線之後：說出想改的地方，拿到新版再上傳。', en: "Once it's live: say what to change, then upload the new version." },
+            desc: { zh: '上線之後：說出想改的地方，Claude 會再開一個 PR 給你審查。', en: "Once it's live: say what to change, and Claude opens another PR for you to review." },
             prompt: {
-                zh: '我的網站上線了：https://〔你的帳號〕.github.io\n幫我改這幾個地方：〔例如：標題字再大一點、多一個作品區塊、主色換成綠色〕。\n一樣給我完整的 index.html，並告訴我改了什麼。',
-                en: 'My site is live at https://〔yourname〕.github.io\nPlease change: 〔e.g. a bigger title, one more projects section, green as the main color〕.\nGive me the full index.html again, and tell me what you changed.'
+                zh: '我的網站上線了：https://〔你的帳號〕.github.io\n幫我改這幾個地方：〔例如：標題字再大一點、多一個作品區塊、主色換成綠色〕。\n一樣用之前的流程：開 PR、附上異動前後的截圖或影片給我審查，我回覆「核可」之後再 merge。',
+                en: 'My site is live at https://〔yourname〕.github.io\nPlease change: 〔e.g. a bigger title, one more projects section, green as the main color〕.\nSame workflow as before: open a PR with before and after screenshots or a video for me to review, and merge once I reply "approved".'
             } }
     ]
 };
