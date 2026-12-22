@@ -716,8 +716,8 @@
         <section class="slide" id="s-ws" data-steps="0" data-auto="ws">
             <div class="slide-inner">
                 <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop</p>
-                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.title">換你了：30 分鐘，用說的做出一個網站</h2>
-                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.sub">不用會寫程式。從註冊 GitHub 開始，跟著 5 個步驟，最後打開一個屬於你的網址。</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.title">換你了：40 分鐘，用說的做出一個網站</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.sub">不用會寫程式。從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。</p>
                 <div id="wsTimeline" class="w-full max-w-4xl mx-auto mb-6"></div>
                 <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
                     <p class="font-bold mb-3" data-i18n="ws.prep">開始前準備好：</p>
@@ -735,9 +735,18 @@
             </div>
         </section>
 
+        <section class="slide" id="s-ws-tools" data-steps="4">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop · STEP 3</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.toolsTitle">安裝工具，登入你的帳號</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.toolsSub">約 10 分鐘，只做一次就好。裝好之後，Claude 就能幫你把網站推送到 GitHub。</p>
+                <div id="wsTools" class="grid md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
         <section class="slide" id="s-ws-say" data-steps="2">
             <div class="slide-inner">
-                <p class="text-sm font-bold tracking-widest uppercase text-amber-500 mb-2">07 · Workshop · STEP 3</p>
+                <p class="text-sm font-bold tracking-widest uppercase text-amber-500 mb-2">07 · Workshop · STEP 4</p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-2"><span data-i18n="ws.sayTitle1">🎙️ 用「</span><span class="text-amber-500" data-i18n="say.title2">說的</span><span data-i18n="ws.sayTitle2">」描述你的網站</span></h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.saySub">這一步請不要打字。打開 Claude，按下 Typeless，對著手機把這五件事說出來，用自己的話就好。</p>
                 <div class="grid md:grid-cols-2 gap-6 items-start">
@@ -752,7 +761,7 @@
 
         <section class="slide" id="s-ws-ship" data-steps="3">
             <div class="slide-inner">
-                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop · STEP 4–5</p>
+                <p class="text-sm font-bold tracking-widest uppercase text-emerald-600 dark:text-emerald-300 mb-2">07 · Workshop · STEP 5–6</p>
                 <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="ws.shipTitle">放上 GitHub，打開你的網站</h2>
                 <p class="text-slate-600 dark:text-slate-400 mb-6 max-w-3xl" data-i18n="ws.shipSub">上傳之後等一兩分鐘，你的網址就能分享給大家了。</p>
                 <div class="grid md:grid-cols-3 gap-4 items-start">
@@ -879,8 +888,9 @@
                 'say.r1': '⚡ 比打字快', 'say.r1d': '想到就說，不用找鍵盤，也不怕打錯字。',
                 'say.r2': '🧠 說得比較完整', 'say.r2d': '開口時自然會講背景和原因，AI 比較不會誤會你要什麼。',
                 'say.r3': '🚶 隨時隨地', 'say.r3d': '通勤、走路的時候，拿起手機就能交代需求。',
-                'ws.title': '換你了：30 分鐘，用說的做出一個網站', 'ws.sub': '不用會寫程式。從註冊 GitHub 開始，跟著 5 個步驟，最後打開一個屬於你的網址。', 'ws.prep': '開始前準備好：',
+                'ws.title': '換你了：40 分鐘，用說的做出一個網站', 'ws.sub': '不用會寫程式。從註冊 GitHub 開始，跟著 6 個步驟，最後打開一個屬於你的網址。', 'ws.prep': '開始前準備好：',
                 'ws.ghTitle': '先在 GitHub 幫網站準備一個家', 'ws.ghSub': '約 8 分鐘。做完這兩步，你就有一個空的網站，等著放內容。',
+                'ws.toolsTitle': '安裝工具，登入你的帳號', 'ws.toolsSub': '約 10 分鐘，只做一次就好。裝好之後，Claude 就能幫你把網站推送到 GitHub。',
                 'ws.sayTitle1': '🎙️ 用「', 'ws.sayTitle2': '」描述你的網站', 'ws.saySub': '這一步請不要打字。打開 Claude，按下 Typeless，對著手機把這五件事說出來，用自己的話就好。',
                 'ws.sayTip': '💡 說錯沒關係，Typeless 會去掉「嗯、那個」；說完覺得哪裡不對，再補一句「剛剛那個改成…」就好。',
                 'ws.shipTitle': '放上 GitHub，打開你的網站', 'ws.shipSub': '上傳之後等一兩分鐘，你的網址就能分享給大家了。', 'ws.yourname': '你的帳號',
@@ -947,8 +957,9 @@
                 'say.r1': '⚡ Faster than typing', 'say.r1d': 'Say it the moment you think of it: no keyboard, no typos.',
                 'say.r2': '🧠 More complete', 'say.r2d': 'When you talk you naturally give background and reasons, so the AI is less likely to misunderstand.',
                 'say.r3': '🚶 Anywhere', 'say.r3d': 'Commuting or out for a walk, just pick up your phone and ask.',
-                'ws.title': 'Your turn: build a website in 30 minutes, by talking', 'ws.sub': 'No coding needed. Start by signing up for GitHub, follow 5 steps, and finish by opening a URL of your own.', 'ws.prep': 'Have these ready:',
+                'ws.title': 'Your turn: build a website in 40 minutes, by talking', 'ws.sub': 'No coding needed. Start by signing up for GitHub, follow 6 steps, and finish by opening a URL of your own.', 'ws.prep': 'Have these ready:',
                 'ws.ghTitle': 'First, give your site a home on GitHub', 'ws.ghSub': 'About 8 minutes. After these two steps you have an empty website waiting for content.',
+                'ws.toolsTitle': 'Install the tools and log in', 'ws.toolsSub': 'About 10 minutes, and only once. After this, Claude can push your site to GitHub for you.',
                 'ws.sayTitle1': '🎙️ ', 'ws.sayTitle2': ': describe your site', 'ws.saySub': "Don't type this step. Open Claude, start Typeless and say these five things into your phone, in your own words.",
                 'ws.sayTip': '💡 Mistakes are fine: Typeless drops the "um"s, and if something comes out wrong, just add "actually, change that to…".',
                 'ws.shipTitle': 'Put it on GitHub and open your site', 'ws.shipSub': 'A minute or two after uploading, your URL is ready to share.', 'ws.yourname': 'yourname',
@@ -1230,6 +1241,7 @@
             document.getElementById('wsTimeline').replaceChildren(workshopTimeline(lang));
             document.getElementById('wsPrep').replaceChildren(...WORKSHOP.prep.map(item => el('li', 'px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-700 font-semibold', `${item.icon} ${item[lang]}`)));
             document.getElementById('wsGithub').replaceChildren(...[0, 1].map(i => { const c = workshopStepCard(i, lang, { compact: true }); c.dataset.f = i + 1; return c; }));
+            document.getElementById('wsTools').replaceChildren(...workshopToolCards(lang).map((c, i) => { c.dataset.f = i + 1; return c; }));
             document.getElementById('wsPoints').replaceChildren(...WORKSHOP.points[lang].map((text, i) => {
                 const isIdea = i === WORKSHOP.points.idea;
                 const li = el('li', 'flex items-center p-3 rounded-xl md:text-lg font-semibold ' + (isIdea ? 'bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-400 dark:border-amber-600' : 'bg-white dark:bg-slate-800 border border-amber-200 dark:border-amber-900/60'));
@@ -1239,8 +1251,8 @@
                 return li;
             }));
             document.getElementById('wsSpeakPrompt').replaceChildren(workshopPromptCard('speak', lang));
-            document.getElementById('wsUpload').replaceChildren(workshopStepCard(3, lang, { compact: true }));
-            document.getElementById('wsLive').replaceChildren(workshopStepCard(4, lang, { compact: true }));
+            document.getElementById('wsUpload').replaceChildren(workshopStepCard(4, lang, { compact: true }));
+            document.getElementById('wsLive').replaceChildren(workshopStepCard(5, lang, { compact: true }));
             document.getElementById('wsChangePrompt').replaceChildren(workshopPromptCard('change', lang));
             document.getElementById('lessons').replaceChildren(...LESSONS.map(item => {
                 const card = el('div', 'p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm');
