@@ -1,11 +1,22 @@
 // Workshop "speak your own website", shared by site_design.html#workshop and the slides in dev_flow_talk.html.
 // Edit the steps, prompts and speech demo here and both the web page and the slide deck change together.
 // Needs prompt-ui.js (promptBlock) and the page's .walk / .mover / .fzone / .spark CSS.
+// Step 3, one entry per tool: a card each on the slide, a bullet each on the web page.
+const WORKSHOP_TOOLS = [
+    { icon: '🤖', zh: ['安裝 Claude', '到 claude.com/download 下載桌面版，安裝後登入你的 Claude 帳號'],
+        en: ['Install Claude', 'Get the desktop app at claude.com/download, install it and sign in to your Claude account'] },
+    { icon: '🌿', zh: ['安裝 Git', 'Mac：打開「終端機」輸入 xcode-select --install；Windows：到 git-scm.com 下載安裝檔，一直按下一步'],
+        en: ['Install Git', 'Mac: open Terminal and run xcode-select --install. Windows: get the installer at git-scm.com and keep clicking Next'] },
+    { icon: '🐙', zh: ['安裝 GitHub CLI', '到 cli.github.com 下載安裝檔，裝好後重新打開終端機'],
+        en: ['Install GitHub CLI', 'Get the installer at cli.github.com, then reopen your terminal'] },
+    { icon: '🔑', zh: ['登入你的 GitHub 帳號', '在終端機輸入 gh auth login，選 GitHub.com → HTTPS → Yes → 用瀏覽器登入，貼上畫面給你的驗證碼'],
+        en: ['Log in to your GitHub account', 'Run gh auth login in the terminal, choose GitHub.com → HTTPS → Yes → log in with a web browser, then paste the code it shows you'] }
+];
 const WORKSHOP = {
     prep: [
-        { icon: '📱', zh: '手機或筆電', en: 'A phone or laptop' },
+        { icon: '💻', zh: '一台電腦（Mac 或 Windows）', en: 'A computer (Mac or Windows)' },
         { icon: '✉️', zh: '一個 Email', en: 'An email address' },
-        { icon: '🤖', zh: 'Claude 帳號（免費版就能開始）', en: 'A Claude account (the free plan is enough to start)' },
+        { icon: '🤖', zh: 'Claude 帳號（免費版可手動上傳；付費方案能讓 Claude 幫你推送）', en: 'A Claude account (free: upload by hand; paid: Claude can push for you)' },
         { icon: '🎙️', zh: 'Typeless（或手機內建的語音輸入）', en: "Typeless (or your phone's built-in voice typing)" }
     ],
     steps: [
@@ -13,12 +24,12 @@ const WORKSHOP = {
             en: ['Create a GitHub account', 'GitHub stores your site files and turns them into a website for free.', ['Sign up at github.com/signup with your email and verify it', 'Your username becomes part of the URL: joe → joe.github.io', 'Pick something short, lowercase and easy to remember']], short: { zh: '帳號', en: 'Account' } },
         { icon: '📁', min: 3, zh: ['建立網站的 repo', 'repo 就是一個專案資料夾，名稱要一字不差。', ['右上角「＋」→ New repository', 'Repository name 填：你的帳號.github.io', '選 Public，勾選 Add a README file → Create repository']],
             en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
-        { icon: '🌐', min: 2, zh: ['開啟 GitHub Pages', '告訴 GitHub 要把哪個分支發佈成網站。', ['repo 頁面 → Settings → Pages', 'Source 選 Deploy from a branch', 'Branch 選 main、/ (root) → Save']],
-            en: ['Turn on GitHub Pages', 'Tell GitHub which branch to publish as a website.', ['In the repo: Settings → Pages', 'Source: Deploy from a branch', 'Branch: main, / (root) → Save']], short: { zh: 'Pages', en: 'Pages' } },
-        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（claude.ai 網頁或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html，不滿意就再說一次']],
-            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (claude.ai or the mobile app)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
-        { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（最簡單）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（進階）：用 Claude Code（claude.ai/code，需要付費方案）連結這個 repo，直接說「幫我推送到 main」']],
-            en: ['Put it on GitHub', 'Two ways; pick one.', ['Option A (easiest): in the repo, Add file → Upload files, drop in index.html → Commit changes', 'Option B (advanced): connect the repo to Claude Code (claude.ai/code, paid plan) and just say "push it to main"']], short: { zh: '上傳', en: 'Upload' } },
+        { icon: '🧰', min: 10, zh: ['安裝工具並登入', '裝好這三個工具、登入 GitHub，Claude 就能幫你把網站推送上去。只做一次就好。', WORKSHOP_TOOLS.map(tool => tool.zh.join('：'))],
+            en: ['Install the tools and log in', 'With these three tools and a GitHub login, Claude can push your site for you. You only do this once.', WORKSHOP_TOOLS.map(tool => tool.en.join(': '))], short: { zh: '安裝', en: 'Install' } },
+        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（剛裝好的桌面版，或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html，不滿意就再說一次']],
+            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (the desktop app you just installed, or the mobile app)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
+        { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（免費版也能用）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（需要付費方案）：打開 Claude 桌面版的 Code 分頁，選放 index.html 的資料夾，直接說「幫我推送到 你的帳號.github.io 這個 repo 的 main」']],
+            en: ['Put it on GitHub', 'Two ways; pick one.', ['Option A (works on the free plan): in the repo, Add file → Upload files, drop in index.html → Commit changes', 'Option B (paid plan): open the Code tab in the Claude desktop app, pick the folder with index.html and just say "push it to main in my yourname.github.io repo"']], short: { zh: '上傳', en: 'Upload' } },
         { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', '拿到新的 index.html，用同樣的方法再上傳']],
             en: ['Open it, then say it again', 'Your site goes live within a minute or two. Want changes? Keep talking.', ['Open https://yourname.github.io', 'Want tweaks? Use "Change your site" below and say it again', 'Upload the new index.html the same way']], short: { zh: '上線', en: 'Live' } }
     ],
@@ -38,9 +49,9 @@ const WORKSHOP = {
     },
     // Key point: anyone can build a site now; the idea is what stands out. Examples are real pages on this site.
     idea: {
-        zh: { title: ['會做網站不稀奇，', '想法', '才是亮點'], sub: '有了 AI，誰都能在 30 分鐘內做出一個網站。真正讓人記住的，是網站裡只有你想得到的點子。',
+        zh: { title: ['會做網站不稀奇，', '想法', '才是亮點'], sub: '有了 AI，誰都能在 40 分鐘內做出一個網站。真正讓人記住的，是網站裡只有你想得到的點子。',
             takeaway: 'AI 負責把網站做出來；你負責想清楚：為什麼要做、給誰看、哪裡和別人不一樣。', examplesTitle: '我網站上的例子：同樣是網頁，亮點都是想法' },
-        en: { title: ["Building a site isn't special anymore. ", 'The idea', ' is what stands out'], sub: 'With AI, anyone can build a website in 30 minutes. What people remember is the idea in it that only you would have.',
+        en: { title: ["Building a site isn't special anymore. ", 'The idea', ' is what stands out'], sub: 'With AI, anyone can build a website in 40 minutes. What people remember is the idea in it that only you would have.',
             takeaway: 'AI builds the site; your job is to know why you are making it, who it is for, and what makes it different.', examplesTitle: 'Examples from my site: all just web pages, but the idea is the highlight' },
         examples: [
             { icon: '🧩', href: 'joe_puzzle.html', zh: ['拼出 Joe：晶圓拼圖', '自我介紹不是讀履歷，而是讀線索，把我的經歷拼回晶圓上。'], en: ['Piece Together Joe', 'An intro you solve instead of read: put my story back onto a wafer from clues.'] },
@@ -72,11 +83,19 @@ function wsEl(tag, className, text) {
     return node;
 }
 
-// Timeline: a "you" chibi walks through the six steps; the speaking step is highlighted in amber.
+// Text with terminal commands kept on one line, so "--install" never breaks in the middle.
+function wsCommandText(tag, className, text) {
+    const node = wsEl(tag, className);
+    text.split(/(xcode-select --install|gh auth login)/).forEach((part, i) => node.append(i % 2 ? wsEl('code', 'whitespace-nowrap font-semibold text-indigo-600 dark:text-indigo-300', part) : part));
+    return node;
+}
+
+// Timeline: a "you" chibi walks through the steps; the speaking step is highlighted in amber.
+const workshopStationX = i => 60 + i * 500 / (WORKSHOP.steps.length - 1);
 function workshopTimeline(lang) {
     const you = lang === 'zh' ? '你' : 'You';
     const stations = WORKSHOP.steps.map((step, i) => {
-        const x = 60 + i * 100, color = step.speak ? '#f59e0b' : '#6366f1';
+        const x = workshopStationX(i), color = step.speak ? '#f59e0b' : '#6366f1';
         return `<g class="fzone ws-st" data-z="${i}" transform="translate(${x} 82)">
             <circle r="21" class="fill-white dark:fill-slate-800" stroke="${color}" stroke-width="${step.speak ? 3.5 : 2.5}"/>
             <text y="6" text-anchor="middle" font-size="17">${step.icon}</text>
@@ -107,9 +126,18 @@ function workshopTimeline(lang) {
 function workshopTimelineStep(svg, s, instant) {
     const you = svg.querySelector('.ws-you');
     you.classList.toggle('instant', !!instant);
-    you.style.transform = `translate(${60 + s * 100}px, 36px)`;
+    you.style.transform = `translate(${workshopStationX(s)}px, 36px)`;
     svg.querySelectorAll('.ws-st').forEach(g => g.classList.toggle('on', Number(g.dataset.z) === s));
     svg.querySelector('.ws-done').classList.toggle('done', s === WORKSHOP.steps.length - 1);
+}
+
+// The install step as one card per tool (used on slides).
+function workshopToolCards(lang) {
+    return WORKSHOP_TOOLS.map(tool => {
+        const card = wsEl('div', 'p-5 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-100 dark:border-slate-700');
+        card.append(wsEl('h3', 'font-bold text-lg md:text-xl', `${tool.icon} ${tool[lang][0]}`), wsCommandText('p', 'mt-2 text-sm md:text-base text-slate-700 dark:text-slate-300', tool[lang][1]));
+        return card;
+    });
 }
 
 // One step as a card. options.compact drops the intro sentence (used on slides).
@@ -125,7 +153,7 @@ function workshopStepCard(i, lang, options = {}) {
     const list = wsEl('ul', 'mt-3 space-y-1.5 text-sm text-slate-700 dark:text-slate-300');
     items.forEach(text => {
         const li = wsEl('li', 'flex');
-        li.append(wsEl('span', 'mr-2 text-slate-400', '•'), wsEl('span', '', text));
+        li.append(wsEl('span', 'mr-2 text-slate-400', '•'), wsCommandText('span', '', text));
         list.appendChild(li);
     });
     card.appendChild(list);
