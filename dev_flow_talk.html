@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>簡報：我和 AI 助理 Max 的開發流程 | Joe Huang</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="vendor/tailwind-3.4.17.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
@@ -92,6 +92,18 @@
         .slide .prompt-block pre { max-height: 32vh; overflow-y: auto; }
         .kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border-radius: 0.35rem; border: 1px solid #cbd5e1; border-bottom-width: 2px; font-size: 0.75rem; line-height: 1.4; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
         .dark .kbd { border-color: #475569; }
+        /* PDF export: #printDeck holds one 1280x720 page per slide (or per step on the walk-through slides) */
+        @page { size: 1280px 720px; margin: 0; }
+        html:has(body.printing), body.printing { height: auto; overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body.printing > :not(#printDeck) { display: none; }
+        .print-page { position: relative; width: 1280px; height: 720px; overflow: hidden; break-after: page; }
+        .print-page:last-child { break-after: auto; }
+        .print-page .slide { opacity: 1; visibility: visible; transform: none; overflow: hidden; }
+        .print-page .slide .prompt-block pre { max-height: 230px; }
+        #printDeck, #printDeck * { transition: none !important; animation: none !important; }
+        #printDeck .shuttle { transform: translate(180px, 92px); }
+        #printDeck .shot .tick { opacity: 1; transform: none; }
+        #printDeck #voiceStage[data-step="0"] .vwave { opacity: 1; }
         @media (prefers-reduced-motion: reduce) {
             .slide, [data-f], .mover, .spark, .gate-bar, .git-line, .is-on-list > *, .lk, #pageNav .pn-panel { transition: none !important; }
             .walk, .fzone.on .hop, .pop, .vwave, .git-dot.shown, #gitPr, .lk.on, .shuttle, .shot .flash, .shot .tick { animation: none !important; }
@@ -113,6 +125,23 @@
             </a>
             <p class="hidden md:block text-sm font-semibold text-slate-500 dark:text-slate-400 truncate" data-i18n="nav.title">技術分享：我和 AI 助理 Max 的開發流程</p>
             <div class="flex items-center space-x-2 shrink-0">
+                <div id="exportMenu" class="relative">
+                    <button id="exportToggle" class="flex items-center px-3 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-expanded="false" aria-controls="exportPanel">
+                        <svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"></path></svg>
+                        <span data-i18n="exp.button">匯出</span>
+                    </button>
+                    <div id="exportPanel" class="hidden absolute right-0 top-full mt-2 w-64 p-2 rounded-2xl bg-white dark:bg-slate-800 shadow-xl border border-slate-200 dark:border-slate-700">
+                        <button id="exportHtml" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50">
+                            <span class="block text-sm font-semibold" data-i18n="exp.html">離線版簡報（.html）</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400" data-i18n="exp.htmlSub">一個檔案，沒有網路也能播，動畫都在</span>
+                        </button>
+                        <!-- PDF pages use the desktop layout, so the option is hidden on phones -->
+                        <button id="exportPdf" class="hidden md:block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
+                            <span class="block text-sm font-semibold" data-i18n="exp.pdf">PDF</span>
+                            <span class="block text-xs text-slate-500 dark:text-slate-400" data-i18n="exp.pdfSub">在列印視窗選「另存為 PDF」</span>
+                        </button>
+                    </div>
+                </div>
                 <button id="fullscreenToggle" class="hidden sm:inline-flex p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" aria-label="Fullscreen" title="F">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
                 </button>
@@ -781,8 +810,8 @@
                 <span id="stepDots" class="flex gap-1 mt-1 h-1.5"></span>
             </button>
             <div class="flex items-center gap-2">
-                <button id="prevBtn" class="px-4 py-2 rounded-full border border-slate-300 dark:border-slate-600 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors">← <span data-i18n="ctl.prev">上一步</span></button>
-                <button id="nextBtn" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500 disabled:opacity-30 transition-colors"><span data-i18n="ctl.next">下一步</span> →</button>
+                <button id="prevBtn" class="px-2.5 py-1 rounded-full border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-colors">← <span data-i18n="ctl.prev">上一步</span></button>
+                <button id="nextBtn" class="px-2.5 py-1 rounded-full border border-transparent bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 disabled:opacity-30 transition-colors"><span data-i18n="ctl.next">下一步</span> →</button>
             </div>
         </div>
     </footer>
@@ -795,6 +824,8 @@
             zh: {
                 'nav.back': '回到首頁', 'nav.title': '技術分享：我和 AI 助理 Max 的開發流程',
                 'ctl.prev': '上一步', 'ctl.next': '下一步',
+                'exp.button': '匯出', 'exp.html': '離線版簡報（.html）', 'exp.htmlSub': '一個檔案，沒有網路也能播，動畫都在',
+                'exp.pdf': 'PDF', 'exp.pdfSub': '在列印視窗選「另存為 PDF」', 'exp.fail': '匯出失敗，請確認網路連線後再試一次。',
                 'cover.kicker': '技術分享會', 'cover.title': '我和 AI 助理 Max 的開發流程',
                 'cover.sub': '從一句話到網站上線：我用說的提需求，Max 寫程式、截圖、開 PR，我在手機上按 Merge。',
                 'cover.hint': '下一步，', 'cover.hint2': '上一步，', 'cover.hint3': '全螢幕；手機可以左右滑動',
@@ -861,6 +892,8 @@
             en: {
                 'nav.back': 'Back to home', 'nav.title': 'Tech talk: how my AI assistant Max and I build things',
                 'ctl.prev': 'Back', 'ctl.next': 'Next',
+                'exp.button': 'Export', 'exp.html': 'Offline slides (.html)', 'exp.htmlSub': 'One file, plays without internet, animations included',
+                'exp.pdf': 'PDF', 'exp.pdfSub': 'Choose "Save as PDF" in the print dialog', 'exp.fail': 'Export failed. Check your connection and try again.',
                 'cover.kicker': 'Tech talk', 'cover.title': 'How my AI assistant Max and I build things',
                 'cover.sub': 'From one sentence to a live site: I ask by voice, Max writes the code, takes screenshots and opens a PR, and I tap Merge on my phone.',
                 'cover.hint': 'next, ', 'cover.hint2': 'back, ', 'cover.hint3': 'full screen. Swipe on a phone.',
@@ -1369,6 +1402,115 @@
         const fsBtn = document.getElementById('fullscreenToggle');
         if (!document.fullscreenEnabled) fsBtn.remove();
         else fsBtn.addEventListener('click', toggleFullscreen);
+
+        // ===== Export: offline .html copy and PDF =====
+        const exportPanel = document.getElementById('exportPanel');
+        const exportToggle = document.getElementById('exportToggle');
+        function openExport(open) {
+            exportPanel.classList.toggle('hidden', !open);
+            exportToggle.setAttribute('aria-expanded', open);
+        }
+        exportToggle.addEventListener('click', () => openExport(exportPanel.classList.contains('hidden')));
+        document.addEventListener('click', e => { if (!e.target.closest('#exportMenu')) openExport(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') openExport(false); });
+
+        async function fetchText(url) {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`${url}: ${res.status}`);
+            return res.text();
+        }
+        // Puts every local script and image inside the page, so the single file needs no network at all.
+        async function buildOfflineHtml() {
+            const doc = new DOMParser().parseFromString(await fetchText(location.pathname), 'text/html');
+            doc.documentElement.dataset.offline = '';
+            doc.querySelectorAll('link[href^="https://fonts."]').forEach(link => link.remove());   // falls back to system fonts
+            for (const script of doc.querySelectorAll('script[src]')) {
+                script.textContent = (await fetchText(script.getAttribute('src'))).replace(/<\/script/gi, '<\\/script');
+                script.removeAttribute('src');
+            }
+            doc.querySelectorAll('a[href]').forEach(a => { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); });
+            let html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+            for (const file of new Set(html.match(/\b(?:avatars\/)?[\w-]+\.svg\b/g))) {
+                const uri = 'data:image/svg+xml,' + encodeURIComponent(await fetchText(file)).replace(/'/g, '%27');
+                html = html.replaceAll(`"${file}"`, `"${uri}"`);
+            }
+            return html;
+        }
+        const exportHtmlBtn = document.getElementById('exportHtml');
+        if ('offline' in document.documentElement.dataset) exportHtmlBtn.remove();
+        else exportHtmlBtn.addEventListener('click', async () => {
+            exportHtmlBtn.disabled = true;
+            try {
+                const link = el('a');
+                link.href = URL.createObjectURL(new Blob([await buildOfflineHtml()], { type: 'text/html' }));
+                link.download = 'dev_flow_talk_offline.html';
+                link.click();
+                setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+                openExport(false);
+            } catch (e) { alert(i18n[lang]['exp.fail']); }
+            exportHtmlBtn.disabled = false;
+        });
+
+        // These slides swap their content on every step, so the PDF gets one page per step; other slides print fully revealed.
+        const PRINT_EACH_STEP = ['s-tools', 's-voice', 's-flow', 's-maxflow'];
+        let printDeck = null;
+        function buildPrintDeck() {
+            const back = [cur, step];
+            printDeck = el('div');
+            printDeck.id = 'printDeck';
+            slides.forEach((sl, i) => {
+                const last = stepsOf(i);
+                for (let s = PRINT_EACH_STEP.includes(sl.id) ? 0 : last; s <= last; s++) {
+                    go(i, s);
+                    if (sl.dataset.auto) AUTO[sl.dataset.auto].tick(AUTO[sl.dataset.auto].count - 1);
+                    const page = el('div', 'print-page');
+                    const copy = sl.cloneNode(true);
+                    // Screen-height units would follow the window; pin them to the 720px page
+                    copy.querySelectorAll('[style*="svh"]').forEach(n => { n.style.maxHeight = n.style.maxHeight.replace(/([\d.]+)svh/g, (_, v) => `${v * 7.2}px`); });
+                    page.append(copy, el('p', 'absolute bottom-3 right-5 text-xs font-bold tabular-nums text-slate-400', `${i + 1} / ${slides.length}`));
+                    printDeck.appendChild(page);
+                }
+            });
+            go(...back);
+            document.body.appendChild(printDeck);
+            document.body.classList.add('printing');
+            printDeck.querySelectorAll('svg text').forEach(emojiToImage);
+            fitPrintDeck();
+        }
+        // Chrome 159 fails to print ("Printing failed") when many SVG texts contain emoji, so the PDF copies use pictures instead.
+        function emojiToImage(node) {
+            if (!/\p{Extended_Pictographic}/u.test(node.textContent)) return;
+            const box = node.getBBox();
+            if (!box.width) return;
+            const scale = 6, style = getComputedStyle(node), canvas = el('canvas');
+            canvas.width = Math.ceil(box.width * scale);
+            canvas.height = Math.ceil(box.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+            ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            ctx.fillStyle = style.fill;
+            ctx.fillText(node.textContent.trim(), 0, (node.y.baseVal.length ? node.y.baseVal[0].value : 0) - box.y);
+            const image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+            Object.entries({ x: box.x, y: box.y, width: box.width, height: box.height, href: canvas.toDataURL() }).forEach(([k, v]) => image.setAttribute(k, v));
+            ['class', 'style', 'transform', 'opacity'].forEach(k => { if (node.hasAttribute(k)) image.setAttribute(k, node.getAttribute(k)); });
+            node.replaceWith(image);
+        }
+        function fitPrintDeck() { printDeck.querySelectorAll('.slide').forEach(fitSlide); }
+        window.addEventListener('beforeprint', () => { if (!printDeck) buildPrintDeck(); });
+        window.addEventListener('afterprint', () => {
+            if (!printDeck) return;
+            printDeck.remove();
+            printDeck = null;
+            document.body.classList.remove('printing');
+            shownSlide = -1;
+            show();
+        });
+        document.getElementById('exportPdf').addEventListener('click', () => {
+            openExport(false);
+            buildPrintDeck();
+            // Give Tailwind a moment to style classes that first appear in the copies
+            setTimeout(() => { if (printDeck) { fitPrintDeck(); window.print(); } }, 400);
+        });
 
         document.getElementById('langToggle').addEventListener('click', () => {
             lang = lang === 'zh' ? 'en' : 'zh';
