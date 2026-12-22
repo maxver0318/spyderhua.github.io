@@ -156,6 +156,52 @@
 
     <main id="slides" class="relative flex-1 min-h-0" aria-live="polite">
 
+        <!-- 0. Everyone stands up, then sits down on the first "no": lets the audience decide whether the talk is for them -->
+        <section class="slide" id="s-stand" data-steps="7">
+            <div class="slide-inner">
+                <p class="text-sm font-bold tracking-widest uppercase text-indigo-500 mb-2" data-i18n="stand.kicker">開始之前：這場適合你嗎？</p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-2" data-i18n="stand.title">全體起立，先運動一下！</h2>
+                <p class="text-slate-600 dark:text-slate-400 mb-5 md:text-lg" data-i18n="stand.sub">符合的繼續站著，不符合的請坐下。</p>
+                <ol class="space-y-2">
+                    <li data-f="1" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                        <span class="text-xl md:text-2xl">🐙</span>
+                        <span class="flex-1 font-bold md:text-xl" data-i18n="stand.q1">知道 GitHub 的</span>
+                        <span class="shrink-0 text-xs md:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="stand.keep">🧍 繼續站著</span>
+                    </li>
+                    <li data-f="2" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                        <span class="text-xl md:text-2xl">🔀</span>
+                        <span class="flex-1 font-bold md:text-xl" data-i18n="stand.q2">知道什麼是 PR 的</span>
+                        <span class="shrink-0 text-xs md:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="stand.keep">🧍 繼續站著</span>
+                    </li>
+                    <li data-f="3" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                        <span class="text-xl md:text-2xl">🌐</span>
+                        <span class="flex-1 font-bold md:text-xl" data-i18n="stand.q3">有用過 github.io 架靜態網站的</span>
+                        <span class="shrink-0 text-xs md:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="stand.keep">🧍 繼續站著</span>
+                    </li>
+                    <li data-f="4" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                        <span class="text-xl md:text-2xl">🎙️</span>
+                        <span class="flex-1 font-bold md:text-xl" data-i18n="stand.q4">有用過 STT 語音輸入的</span>
+                        <span class="shrink-0 text-xs md:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="stand.keep">🧍 繼續站著</span>
+                    </li>
+                    <li data-f="5" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                        <span class="text-xl md:text-2xl">📱</span>
+                        <span class="flex-1 font-bold md:text-xl" data-i18n="stand.q5">有用過手機連電腦操作 Agent 的</span>
+                        <span class="shrink-0 text-xs md:text-sm font-bold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300" data-i18n="stand.keep">🧍 繼續站著</span>
+                    </li>
+                </ol>
+                <div class="mt-5 grid md:grid-cols-2 gap-4">
+                    <div data-f="6" class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600">
+                        <p class="font-bold text-slate-500 dark:text-slate-400" data-i18n="stand.out">🧍 現在還站著的</p>
+                        <p class="mt-1 text-lg md:text-2xl font-bold" data-i18n="stand.outD">可以去外面尿尿，不用聽了 🚽</p>
+                    </div>
+                    <div data-f="7" class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border-2 border-emerald-300 dark:border-emerald-700">
+                        <p class="font-bold text-emerald-600 dark:text-emerald-300" data-i18n="stand.in">🪑 已經坐下的</p>
+                        <p class="mt-1 text-lg md:text-2xl font-bold" data-i18n="stand.inD">後面的主題很適合你，你就是重點聽眾！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 1. Cover -->
         <section class="slide" id="s-cover" data-steps="0">
             <div class="slide-inner items-center text-center">
@@ -835,6 +881,10 @@
                 'ctl.prev': '上一步', 'ctl.next': '下一步',
                 'exp.button': '匯出', 'exp.html': '離線版簡報（.html）', 'exp.htmlSub': '一個檔案，沒有網路也能播，動畫都在',
                 'exp.pdf': 'PDF', 'exp.pdfSub': '在列印視窗選「另存為 PDF」', 'exp.fail': '匯出失敗，請確認網路連線後再試一次。',
+                'stand.title': '全體起立，先運動一下！', 'stand.sub': '符合的繼續站著，不符合的請坐下。', 'stand.keep': '🧍 繼續站著',
+                'stand.out': '🧍 現在還站著的', 'stand.outD': '可以去外面尿尿，不用聽了 🚽', 'stand.in': '🪑 已經坐下的', 'stand.inD': '後面的主題很適合你，你就是重點聽眾！',
+                'stand.kicker': '開始之前：這場適合你嗎？', 'stand.q1': '知道 GitHub 的', 'stand.q2': '知道什麼是 PR 的', 'stand.q3': '有用過 github.io 架靜態網站的',
+                'stand.q4': '有用過 STT 語音輸入的', 'stand.q5': '有用過手機連電腦操作 Agent 的',
                 'cover.kicker': '技術分享會', 'cover.title': '我和 AI 助理 Max 的開發流程',
                 'cover.sub': '從一句話到網站上線：我用說的提需求，Max 寫程式、截圖、開 PR，我在手機上按 Merge。',
                 'cover.hint': '下一步，', 'cover.hint2': '上一步，', 'cover.hint3': '全螢幕；手機可以左右滑動',
@@ -904,6 +954,10 @@
                 'ctl.prev': 'Back', 'ctl.next': 'Next',
                 'exp.button': 'Export', 'exp.html': 'Offline slides (.html)', 'exp.htmlSub': 'One file, plays without internet, animations included',
                 'exp.pdf': 'PDF', 'exp.pdfSub': 'Choose "Save as PDF" in the print dialog', 'exp.fail': 'Export failed. Check your connection and try again.',
+                'stand.title': 'Everyone stand up, time to stretch!', 'stand.sub': "Stay standing if it's true for you; sit down when it isn't.", 'stand.keep': '🧍 Stay standing',
+                'stand.out': '🧍 Still standing?', 'stand.outD': 'Go take a bathroom break, you can skip this one 🚽', 'stand.in': '🪑 Sitting down?', 'stand.inD': 'The rest is a great fit: this talk is made for you!',
+                'stand.kicker': 'Before we start: is this talk for you?', 'stand.q1': 'You know GitHub', 'stand.q2': 'You know what a PR is', 'stand.q3': 'You have hosted a static site on github.io',
+                'stand.q4': 'You have used speech-to-text (STT) for input', 'stand.q5': 'You have used your phone to run an agent on your computer',
                 'cover.kicker': 'Tech talk', 'cover.title': 'How my AI assistant Max and I build things',
                 'cover.sub': 'From one sentence to a live site: I ask by voice, Max writes the code, takes screenshots and opens a PR, and I tap Merge on my phone.',
                 'cover.hint': 'next, ', 'cover.hint2': 'back, ', 'cover.hint3': 'full screen. Swipe on a phone.',
