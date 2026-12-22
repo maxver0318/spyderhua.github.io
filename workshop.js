@@ -13,8 +13,6 @@ const WORKSHOP = {
             en: ['Create a GitHub account', 'GitHub stores your site files and turns them into a website for free.', ['Sign up at github.com/signup with your email and verify it', 'Your username becomes part of the URL: joe → joe.github.io', 'Pick something short, lowercase and easy to remember']], short: { zh: '帳號', en: 'Account' } },
         { icon: '📁', min: 3, zh: ['建立網站的 repo', 'repo 就是一個專案資料夾，名稱要一字不差。', ['右上角「＋」→ New repository', 'Repository name 填：你的帳號.github.io', '選 Public，勾選 Add a README file → Create repository']],
             en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
-        { icon: '🌐', min: 2, zh: ['開啟 GitHub Pages', '告訴 GitHub 要把哪個分支發佈成網站。', ['repo 頁面 → Settings → Pages', 'Source 選 Deploy from a branch', 'Branch 選 main、/ (root) → Save']],
-            en: ['Turn on GitHub Pages', 'Tell GitHub which branch to publish as a website.', ['In the repo: Settings → Pages', 'Source: Deploy from a branch', 'Branch: main, / (root) → Save']], short: { zh: 'Pages', en: 'Pages' } },
         { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開 Claude（claude.ai 網頁或手機 App）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html，不滿意就再說一次']],
             en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open Claude (claude.ai or the mobile app)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
         { icon: '⬆️', min: 5, zh: ['把網站放上 GitHub', '兩種方法，選一種就好。', ['方法 A（最簡單）：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes', '方法 B（進階）：用 Claude Code（claude.ai/code，需要付費方案）連結這個 repo，直接說「幫我推送到 main」']],
@@ -72,11 +70,12 @@ function wsEl(tag, className, text) {
     return node;
 }
 
-// Timeline: a "you" chibi walks through the six steps; the speaking step is highlighted in amber.
+// Timeline: a "you" chibi walks through the steps; the speaking step is highlighted in amber.
+const workshopStationX = i => 60 + i * 500 / (WORKSHOP.steps.length - 1);
 function workshopTimeline(lang) {
     const you = lang === 'zh' ? '你' : 'You';
     const stations = WORKSHOP.steps.map((step, i) => {
-        const x = 60 + i * 100, color = step.speak ? '#f59e0b' : '#6366f1';
+        const x = workshopStationX(i), color = step.speak ? '#f59e0b' : '#6366f1';
         return `<g class="fzone ws-st" data-z="${i}" transform="translate(${x} 82)">
             <circle r="21" class="fill-white dark:fill-slate-800" stroke="${color}" stroke-width="${step.speak ? 3.5 : 2.5}"/>
             <text y="6" text-anchor="middle" font-size="17">${step.icon}</text>
@@ -107,7 +106,7 @@ function workshopTimeline(lang) {
 function workshopTimelineStep(svg, s, instant) {
     const you = svg.querySelector('.ws-you');
     you.classList.toggle('instant', !!instant);
-    you.style.transform = `translate(${60 + s * 100}px, 36px)`;
+    you.style.transform = `translate(${workshopStationX(s)}px, 36px)`;
     svg.querySelectorAll('.ws-st').forEach(g => g.classList.toggle('on', Number(g.dataset.z) === s));
     svg.querySelector('.ws-done').classList.toggle('done', s === WORKSHOP.steps.length - 1);
 }
