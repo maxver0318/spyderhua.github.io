@@ -16,7 +16,7 @@ const WORKSHOP = {
     prep: [
         { icon: '💻', zh: '一台電腦（Mac 或 Windows）', en: 'A computer (Mac or Windows)' },
         { icon: '✉️', zh: '一個 Email', en: 'An email address' },
-        { icon: '🤖', zh: 'Claude 帳號（免費版可手動上傳；付費方案能讓 Claude 幫你開 PR）', en: 'A Claude account (free: upload by hand; paid: Claude can open PRs for you)' },
+        { icon: '🤖', zh: 'Claude 帳號（需要付費方案，Claude 才能幫你開 PR）', en: 'A Claude account (a paid plan, so Claude can open PRs for you)' },
         { icon: '🎙️', zh: 'Typeless（或手機內建的語音輸入）', en: "Typeless (or your phone's built-in voice typing)" }
     ],
     steps: [
@@ -26,10 +26,10 @@ const WORKSHOP = {
             en: ['Create the site repo', 'A repo is a project folder, and the name must match exactly.', ['Top right "+" → New repository', 'Repository name: yourname.github.io', 'Choose Public, tick Add a README file → Create repository']], code: '你的帳號.github.io', codeEn: 'yourname.github.io', short: { zh: 'repo', en: 'Repo' } },
         { icon: '🧰', min: 10, zh: ['安裝工具並登入', '裝好這三個工具、登入 GitHub，Claude 就能幫你開 PR、更新網站。只做一次就好。', WORKSHOP_TOOLS.map(tool => tool.zh.join('：'))],
             en: ['Install the tools and log in', 'With these three tools and a GitHub login, Claude can open PRs and update your site for you. You only do this once.', WORKSHOP_TOOLS.map(tool => tool.en.join(': '))], short: { zh: '安裝', en: 'Install' } },
-        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開剛裝好的 Claude 桌面版，切到 Code 分頁（免費版用一般對話）', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html 並開 PR，不滿意就再說一次']],
-            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open the Claude desktop app you just installed and switch to the Code tab (on the free plan, use a normal chat)', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html and opens a PR; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
-        { icon: '🔍', min: 5, zh: ['審查 PR，放上 GitHub', 'Claude 會開一個 PR，你看過、核可之後才會上線。', ['打開 Claude 給你的 PR 連結，看異動說明和前後截圖', '沒問題就回覆 Claude「核可」，Claude 會 merge；有問題就直接說要改哪裡', '免費版不能開 PR：repo 頁面 Add file → Upload files，把 index.html 拖進去 → Commit changes']],
-            en: ['Review the PR and publish', 'Claude opens a PR, and nothing goes live until you approve it.', ['Open the PR link from Claude and check the description and before/after screenshots', 'Looks good? Reply "approved" and Claude merges it. If not, just say what to change', 'No PRs on the free plan: in the repo, Add file → Upload files, drop in index.html → Commit changes']], short: { zh: '審查', en: 'Review' } },
+        { icon: '🎙️', min: 10, speak: true, zh: ['用說的描述你的網站', '這一步不要打字：打開 Claude，按下 Typeless，用自己的話把網站說出來。', ['打開剛裝好的 Claude 桌面版，切到 Code 分頁', '照下方「說出你的網站」的五個重點講，不用逐字照唸；最重要的是你的點子', 'Claude 會做出一個 index.html 並開 PR，不滿意就再說一次']],
+            en: ['Describe your site out loud', "Don't type this one: open Claude, start Typeless and say what you want in your own words.", ['Open the Claude desktop app you just installed and switch to the Code tab', 'Cover the five points in "Speak your site" below, no need to read it word for word; your idea matters most', 'Claude builds an index.html and opens a PR; not happy? Just say it again']], short: { zh: '用說的', en: 'Speak' } },
+        { icon: '🔍', min: 5, zh: ['審查 PR，放上 GitHub', 'Claude 會開一個 PR，你看過、核可之後才會上線。', ['打開 Claude 給你的 PR 連結，看異動說明和前後截圖', '沒問題就回覆 Claude「核可」，Claude 會 merge；有問題就直接說要改哪裡']],
+            en: ['Review the PR and publish', 'Claude opens a PR, and nothing goes live until you approve it.', ['Open the PR link from Claude and check the description and before/after screenshots', 'Looks good? Reply "approved" and Claude merges it. If not, just say what to change']], short: { zh: '審查', en: 'Review' } },
         { icon: '🎉', min: 5, zh: ['打開網站，再說一次', '一兩分鐘後網站就上線了。想改什麼，繼續用說的。', ['打開 https://你的帳號.github.io', '想調整？用下方「修改網站」的說法再講一次', 'Claude 會再開一個 PR，一樣審查、核可後上線']],
             en: ['Open it, then say it again', 'Your site goes live within a minute or two. Want changes? Keep talking.', ['Open https://yourname.github.io', 'Want tweaks? Use "Change your site" below and say it again', 'Claude opens another PR; review and approve it the same way']], short: { zh: '上線', en: 'Live' } }
     ],
