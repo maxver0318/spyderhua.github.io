@@ -103,7 +103,7 @@ function workshopTimeline(lang) {
             <text y="58" text-anchor="middle" font-size="11" class="fill-slate-500 dark:fill-slate-400">${step.min} ${lang === 'zh' ? '分鐘' : 'min'}</text>
         </g>`;
     }).join('');
-    const svg = `<svg class="w-full block" viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workshop" font-family="Inter, 'Noto Sans TC', sans-serif">
+    const svg = `<svg class="w-full block" viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SOP" font-family="Inter, 'Noto Sans TC', sans-serif">
         <path d="M60 82 H560" stroke="#c7d2fe" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
         ${stations}
         <g class="ws-done" transform="translate(560 82)"><text class="spark" x="14" y="-18" font-size="16">✨</text><text class="spark" x="-30" y="-20" font-size="14">✨</text></g>
