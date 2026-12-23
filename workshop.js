@@ -14,7 +14,7 @@ const WORKSHOP_TOOLS = [
 ];
 const WORKSHOP = {
     prep: [
-        { icon: '💻', zh: '一台電腦（Mac 或 Windows）', en: 'A computer (Mac or Windows)' },
+        { icon: '💻', zh: '一台電腦（Mac mini，平均 4～65 瓦；或 Windows）', en: 'A computer (Mac mini, 4–65 W on average; or Windows)' },
         { icon: '✉️', zh: '一個 Email', en: 'An email address' },
         { icon: '🤖', zh: 'Claude 帳號（需要付費方案，Claude 才能幫你開 PR）', en: 'A Claude account (a paid plan, so Claude can open PRs for you)' },
         { icon: '🎙️', zh: 'Typeless（或手機內建的語音輸入）', en: "Typeless (or your phone's built-in voice typing)" }
