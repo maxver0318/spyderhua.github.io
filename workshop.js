@@ -50,11 +50,11 @@ const WORKSHOP = {
     // Key point: anyone can build a site now; the idea is what stands out. Examples are real pages on this site.
     idea: {
         zh: { title: ['會做網站不稀奇，', '想法', '才是亮點'], sub: '有了 AI，誰都能在 40 分鐘內做出一個網站。真正讓人記住的，是網站裡只有你想得到的點子。',
-            takeaway: 'AI 負責把網站做出來；你負責想清楚：為什麼要做、給誰看、哪裡和別人不一樣。', examplesTitle: '我網站上的例子：同樣是網頁，亮點都是想法' },
+            takeaway: 'AI 負責把網站做出來；你負責想清楚：為什麼要做、給誰看、哪裡和別人不一樣。', examplesTitle: '想法就從生活上遇到的開始' },
         en: { title: ["Building a site isn't special anymore. ", 'The idea', ' is what stands out'], sub: 'With AI, anyone can build a website in 40 minutes. What people remember is the idea in it that only you would have.',
-            takeaway: 'AI builds the site; your job is to know why you are making it, who it is for, and what makes it different.', examplesTitle: 'Examples from my site: all just web pages, but the idea is the highlight' },
+            takeaway: 'AI builds the site; your job is to know why you are making it, who it is for, and what makes it different.', examplesTitle: 'Ideas start with what you run into in everyday life' },
         examples: [
-            { icon: '🧩', href: 'joe_puzzle.html', zh: ['拼出 Joe：晶圓拼圖', '自我介紹不是讀履歷，而是讀線索，把我的經歷拼回晶圓上。'], en: ['Piece Together Joe', 'An intro you solve instead of read: put my story back onto a wafer from clues.'] },
+            { icon: '❄️', href: 'hokkaido.html', zh: ['北海道賞雪之旅', '把行程、天氣、穿搭和租車整理成一頁，旅途中打開就是導覽。'], en: ['Hokkaido Snow Trip', 'Itinerary, weather, clothing and car-rental tips on one page that doubles as a guide on the road.'] },
             { icon: '🥢', href: 'dinner.html', zh: ['楠梓今晚吃什麼？', '「晚餐吃什麼」的選擇困難，變成搖一搖的抽籤筒。'], en: ["What's for Dinner in Nanzi?", '"What should we eat?" turned into a fortune-stick tube you shake.'] },
             { icon: '💒', href: 'wedding.html', zh: ['婚禮工作人員手冊', '給幫忙的朋友一份當天小抄：時間軸、場地圖和分工。'], en: ['Wedding Crew Guide', 'A day-of cheat sheet for friends helping out: timeline, venue map and who does what.'] },
             { icon: '📰', href: 'https://maxver0318.github.io/ai_news.html', zh: ['AI 早報', '讓 AI 助理每天早上自己找新聞、自己出刊。'], en: ['AI Morning Brief', 'My AI assistant finds the news and publishes an issue by itself every morning.'] }
