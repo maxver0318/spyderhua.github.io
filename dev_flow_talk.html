@@ -1491,6 +1491,7 @@
             }
             doc.querySelectorAll('a[href]').forEach(a => { a.setAttribute('href', new URL(a.getAttribute('href'), location.href).href); });
             let html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+            html = html.replace(/\bhref: '([\w-]+\.html)'/g, (_, page) => `href: '${new URL(page, location.href).href}'`);   // example cards built by workshop.js
             for (const file of new Set(html.match(/\b(?:avatars\/)?[\w-]+\.svg\b/g))) {
                 const uri = 'data:image/svg+xml,' + encodeURIComponent(await fetchText(file)).replace(/'/g, '%27');
                 html = html.replaceAll(`"${file}"`, `"${uri}"`);
